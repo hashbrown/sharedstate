@@ -1,0 +1,49 @@
+AGENTS.md
+  s_b0ef3d2c7587fb::t_ee054b750721d6 23-24
+docs/writing.md
+  s_b0ef3d2c7587fb::t_11a580edae6dfe 1-49
+src/content.config.ts
+  s_b0ef3d2c7587fb::t_b5269ed63206b4 1-2,12-13,15-63,81
+src/content/writing/a-personal-ai-workbench.md
+  s_b0ef3d2c7587fb::t_c9fd65ea3b6630 4-5
+src/content/writing/room-to-change-your-mind.md
+  s_b0ef3d2c7587fb::t_25ba2a01ba83ab 4-5
+src/content/writing/the-tools-we-keep.md
+  s_b0ef3d2c7587fb::t_091871947acfb4 4-5
+src/content/writing/when-should-an-agent-ask.md
+  s_b0ef3d2c7587fb::t_f9020b53302302 4-5
+src/data/sections.yaml
+  s_b0ef3d2c7587fb::t_cce564c7cb4c20 1-14
+src/data/series.yaml
+  s_b0ef3d2c7587fb::t_bf6d56de875f9a 1-21
+src/lib/writing.ts
+  s_b0ef3d2c7587fb::t_6f3818da6820d2 1-114
+src/pages/[section]/[id].astro
+  s_b0ef3d2c7587fb::t_4180fe080d81b2 5,7-10,16
+src/pages/index.astro
+  s_b0ef3d2c7587fb::t_0a59d9bee00356 9,14-16,28
+src/pages/words/[section]/[series].astro
+  s_b0ef3d2c7587fb::t_447d3c80ec8cb0 1-40
+src/pages/words/[slug].astro
+  s_b0ef3d2c7587fb::t_80259e35d303d0 1-114
+src/pages/words/index.astro
+  s_b0ef3d2c7587fb::t_a1b55adead90df 4,6-7,10-13,15-16
+src/styles/site.css
+  s_b0ef3d2c7587fb::t_5a31e44b18488f 253-267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "72619d1a2008f1bee40119f32d52500f19a56412",
+  "prompts": {},
+  "sessions": {
+    "s_b0ef3d2c7587fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b0ef3d2c7587fb",
+        "model": "unknown"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
