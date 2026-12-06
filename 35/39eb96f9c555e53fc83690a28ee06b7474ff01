@@ -1,0 +1,21 @@
+public/images/eli5/mental-models-2x2.svg
+  s_7d897458a96b85::t_fbc7ab3df0b224 1-29
+src/content/writing/eli5/mental-models/a-mental-model-for-mental-models.md
+  s_7d897458a96b85::t_87a92a53bce971 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3539eb96f9c555e53fc83690a28ee06b7474ff01",
+  "prompts": {},
+  "sessions": {
+    "s_7d897458a96b85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7d897458a96b85",
+        "model": "unknown"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
