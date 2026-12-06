@@ -20,7 +20,8 @@ Read the [Vite+ reference](https://viteplus.dev/llms-full.txt) for CLI behavior,
 ## Project layout
 
 - `src/pages/` owns routes. The shared header and navigation live in `src/layouts/SiteLayout.astro`, with site-wide styles in `src/styles/site.css`.
-- `src/content/writing/` and `src/content/projects/` hold Markdown entries for Words In Order and Lab. Their frontmatter schemas live in `src/content.config.ts`.
+- `src/content/writing/` holds Words In Order posts (any subfolder; URL is `/words/<file-name>/`). Sections and series are defined in `src/data/sections.yaml` and `src/data/series.yaml`; helpers for sorting, labels, and versions are in `src/lib/writing.ts`. See `docs/writing.md` for the front matter.
+- `src/content/projects/` holds Lab entries. All frontmatter schemas live in `src/content.config.ts`.
 - `src/data/signal.ts` holds the curated Signal streams and links.
 
 ## Hosting

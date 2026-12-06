@@ -1,0 +1,114 @@
+---
+// One route for both posts (/words/<post>/) and section pages (/words/<section>/),
+// since both are a single path segment under /words/.
+import { getCollection, getEntry, render } from 'astro:content';
+import Entry from '../../components/Entry.astro';
+import InteriorLayout from '../../layouts/InteriorLayout.astro';
+import {
+  changeLog, formatDate, getPosts, getSeries, isUpdated, listLabel, postLabel, postUrl,
+  partLabel, seriesPosts, seriesUrl, updatedDate, version, type Post, type Section,
+} from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const [posts, sections] = await Promise.all([getPosts(), getCollection('sections')]);
+  const sectionIds = new Set(sections.map((s) => s.id));
+  for (const post of posts) {
+    if (sectionIds.has(post.id)) {
+      throw new Error(`Post "${post.id}" has the same name as a section. Rename the post file.`);
+    }
+  }
+  return [
+    ...sections.map((section) => ({ params: { slug: section.id }, props: { kind: 'section' as const, section } })),
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { kind: 'post' as const, post } })),
+  ];
+}
+
+type Props = { kind: 'section'; section: Section } | { kind: 'post'; post: Post };
+const props = Astro.props;
+const words = { title: 'Words In Order', href: '/words/' };
+
+let sectionView;
+let postView;
+
+if (props.kind === 'section') {
+  const { section } = props;
+  const posts = await getPosts((p) => p.data.section.id === section.id);
+  const series = await getSeries(section.id);
+  const seriesRows = await Promise.all(series.map(async (s) => ({
+    series: s,
+    count: (await getPosts((p) => p.data.series?.id === s.id && !p.data.intro)).length,
+  })));
+  const rows = await Promise.all(posts.map(async (post) => ({ post, label: await listLabel(post) })));
+  sectionView = { section, seriesRows, rows };
+} else {
+  const { post } = props;
+  const { Content } = await render(post);
+  const label = await postLabel(post);
+  const series = post.data.series ? await getEntry(post.data.series) : undefined;
+  let prev, next;
+  if (series && (post.data.part || post.data.intro)) {
+    const ordered = (await seriesPosts(series.id)).filter((p) => p.data.intro || p.data.part);
+    const i = ordered.findIndex((p) => p.id === post.id);
+    prev = ordered[i - 1];
+    next = ordered[i + 1];
+  }
+  postView = { post, Content, label, series, prev, next };
+}
+---
+
+{sectionView && (
+  <InteriorLayout title={sectionView.section.data.title} description={sectionView.section.data.description} parent={words}>
+    {sectionView.seriesRows.length > 0 && (
+      <section class="series-list" aria-label="Series">
+        {sectionView.seriesRows.map(({ series, count }) => (
+          <Entry
+            title={series.data.title}
+            label={`Series · ${count} ${count === 1 ? 'part' : 'parts'}${series.data.status === 'complete' ? ' · Complete' : ''}`}
+            summary={series.data.description}
+            href={seriesUrl(series)}
+            heading="h2"
+          />
+        ))}
+      </section>
+    )}
+    <div class="entry-list">
+      {sectionView.rows.map(({ post, label }) => (
+        <Entry title={post.data.title} label={label} summary={post.data.summary} href={postUrl(post)} heading="h2" />
+      ))}
+      {sectionView.rows.length === 0 && <p class="section-description">Nothing published here yet.</p>}
+    </div>
+  </InteriorLayout>
+)}
+
+{postView && (
+  <InteriorLayout title={postView.post.data.title} description={postView.post.data.summary} label={postView.label} parent={words}>
+    <article class="prose">
+      <p class="post-meta">
+        <span>v{version(postView.post)}</span>
+        <span>Published {formatDate(postView.post.data.published)}</span>
+        {isUpdated(postView.post) && <span>Updated {formatDate(updatedDate(postView.post))}</span>}
+      </p>
+      <postView.Content />
+      {postView.series && (
+        <nav class="series-nav" aria-label="Series navigation">
+          <a class="series-nav-home" href={seriesUrl(postView.series)}>{postView.series.data.title}</a>
+          <div>
+            {postView.prev && <a href={postUrl(postView.prev)}>← {partLabel(postView.prev)}: {postView.prev.data.title}</a>}
+            {postView.next && <a href={postUrl(postView.next)}>{partLabel(postView.next)}: {postView.next.data.title} →</a>}
+          </div>
+        </nav>
+      )}
+      {isUpdated(postView.post) && (
+        <section class="revision-history" aria-labelledby="revision-history">
+          <h2 id="revision-history">Revision history</h2>
+          <ul>
+            {changeLog(postView.post).reverse().map((c) => (
+              <li><span class="revision-meta">v{c.version} · {formatDate(c.date)}</span> {c.note}</li>
+            ))}
+            <li><span class="revision-meta">v1.0 · {formatDate(postView.post.data.published)}</span> First published.</li>
+          </ul>
+        </section>
+      )}
+    </article>
+  </InteriorLayout>
+)}

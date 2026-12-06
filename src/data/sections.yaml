@@ -1,0 +1,14 @@
+# Sections of Words In Order. Every post names one of these by id in its `section` field.
+# The id is the URL (/words/<id>/). Change `title` freely; changing an id means updating posts.
+- id: posts
+  title: Posts
+  description: Standalone writing.
+  order: 1
+- id: eli5
+  title: ELI5
+  description: Explain it like I'm 5. Short explainers, grouped into series.
+  order: 2
+- id: notes
+  title: Notes
+  description: Ideas, early drafts, and works in progress.
+  order: 3

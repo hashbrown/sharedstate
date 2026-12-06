@@ -1,0 +1,21 @@
+# Series within a section. A post joins one with `series: <id>` and `part: <n>`.
+# Series pages live at /words/<section>/<series id>/.
+# `categories` is optional. When a series has them, every part must name one with `category: <id>`.
+- id: mental-models
+  title: Mental Models
+  section: eli5
+  description: Simple explanations of the thinking tools behind better decisions.
+  status: ongoing
+  categories:
+    - id: thinking-tools
+      title: Thinking Tool
+      description: Lives in your head, and you use it on purpose.
+    - id: mind-traps
+      title: Mind Trap
+      description: Lives in your head, and happens whether you like it or not.
+    - id: rules-of-thumb
+      title: Rule of Thumb
+      description: A pattern out in the world you can use to predict what happens next.
+    - id: how-the-world-works
+      title: How the World Works
+      description: A force out in the world that works whether anyone notices or not.

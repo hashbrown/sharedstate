@@ -1,8 +1,8 @@
 ---
 title: When should an agent ask?
 summary: A note on when to pause for input and when to keep going.
-label: Note
-order: 4
+section: notes
+published: 2026-11-15
 ---
 
 For a reversible choice, it can be helpful to make the choice, show the result, and give the person an easy way to change it.

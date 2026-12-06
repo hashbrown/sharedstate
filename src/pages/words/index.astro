@@ -1,15 +1,19 @@
 ---
-import { getCollection } from 'astro:content';
 import Entry from '../../components/Entry.astro';
 import InteriorLayout from '../../layouts/InteriorLayout.astro';
+import { getPosts, getSections, listLabel, postUrl, sectionUrl } from '../../lib/writing';
 
-const entries = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+const [posts, sections] = await Promise.all([getPosts(), getSections()]);
+const rows = await Promise.all(posts.map(async (post) => ({ post, label: await listLabel(post) })));
 ---
 
-<InteriorLayout title="Words In Order" description="Quantum Entanglement: Brain · Page · Brain" sectionIcon="words">
+<InteriorLayout title="Words In Order" description="Quantum Entanglement: Brain · Bytes · Brain" sectionIcon="words">
+  <nav class="words-sections" aria-label="Sections">
+    {sections.map((section) => <a href={sectionUrl(section.id)}>{section.data.title}</a>)}
+  </nav>
   <div class="entry-list">
-    {entries.map(({ id, data }) => (
-      <Entry title={data.title} label={data.label} summary={data.summary} href={'/words/' + id + '/'} heading="h2" />
+    {rows.map(({ post, label }) => (
+      <Entry title={post.data.title} label={label} summary={post.data.summary} href={postUrl(post)} heading="h2" />
     ))}
   </div>
 </InteriorLayout>

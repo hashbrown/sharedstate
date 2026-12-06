@@ -1,8 +1,8 @@
 ---
 title: A personal AI workbench
 summary: Start by noticing the jobs you do over and over.
-label: Series · Part 1
-order: 3
+section: posts
+published: 2026-11-18
 ---
 
 Before looking for an assistant, spend a few days noticing what you repeatedly collect, compare, reorganize, or forget.

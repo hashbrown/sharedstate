@@ -1,8 +1,8 @@
 ---
 title: Give teams room to change their minds
 summary: A small change to the way teams write down decisions.
-label: Article
-order: 2
+section: posts
+published: 2026-11-20
 ---
 
 A decision record is more useful when it gives someone a way to revisit the decision. Try ending it with two or three things that would change your mind.
