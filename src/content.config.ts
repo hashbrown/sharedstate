@@ -23,11 +23,19 @@ const writing = defineCollection({
     section: reference('sections'),
     series: reference('series').optional(),
     part: z.number().int().positive().optional(),
-    // The series opener: shown at the top of the series page and first in series navigation.
+    // Legacy series introduction. It can appear in the article list without a category.
     intro: z.boolean().default(false),
     // One of the series' category ids (see src/data/series.yaml). Required when the series defines categories.
     category: z.string().optional(),
-    published: z.coerce.date(),
+    cover: z.object({
+      src: z.string().refine((src) => /^\/(?!\/)|^https:\/\//.test(src), 'Use a local path or HTTPS URL'),
+      alt: z.string(),
+    }).optional(),
+    status: z.enum(['authoring', 'in-progress', 'testing', 'shipped']).optional(),
+    published: z.coerce.date().optional(),
+    created: z.coerce.date().optional(),
+    updated: z.coerce.date().optional(),
+    version: z.string().regex(/^\d+\.\d+(?:\.\d+)?$/).optional(),
     // Revision history, newest or oldest first. The latest entry sets the version and updated date.
     // Quote versions like '1.10' so YAML keeps them as text.
     changes: z.array(z.object({
@@ -36,6 +44,17 @@ const writing = defineCollection({
       note: z.string(),
     })).default([]),
     draft: z.boolean().default(false),
+  }).superRefine((post, ctx) => {
+    const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+    const status = post.status ?? (post.draft ? 'authoring' : 'shipped');
+    if (status === 'shipped') {
+      if (!post.published) issue('published', 'Shipped posts need a publication date.');
+      if (post.draft) issue('draft', 'A shipped post cannot be a draft.');
+      return;
+    }
+    if (!post.created && !(post.draft && post.published)) issue('created', 'Unshipped posts need a creation date.');
+    if (post.status && post.published) issue('published', 'Only shipped posts have a publication date.');
+    if (post.version && !post.version.startsWith('0.')) issue('version', 'Use a 0.x version before shipping.');
   }),
 });
 

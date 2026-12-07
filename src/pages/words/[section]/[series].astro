@@ -1,40 +1,14 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
-import Entry from '../../../components/Entry.astro';
-import InteriorLayout from '../../../layouts/InteriorLayout.astro';
-import { listLabel, postUrl, sectionUrl, seriesPosts } from '../../../lib/writing';
+import { getCollection } from 'astro:content';
+import SeriesPage from '../../../components/writing/SeriesPage.astro';
+import type { Series } from '../../../lib/writing';
 
 export async function getStaticPaths() {
   const series = await getCollection('series');
   return series.map((s) => ({ params: { section: s.data.section.id, series: s.id }, props: { series: s } }));
 }
 
-const { series } = Astro.props;
-const section = await getEntry(series.data.section);
-const all = await seriesPosts(series.id);
-const intro = all.find((p) => p.data.intro);
-const Intro = intro ? (await render(intro)).Content : undefined;
-const rows = await Promise.all(
-  all.filter((p) => !p.data.intro).map(async (post) => ({ post, label: await listLabel(post) })),
-);
+const { series }: { series: Series } = Astro.props;
 ---
 
-<InteriorLayout
-  title={series.data.title}
-  description={series.data.description}
-  label={`Series${series.data.status === 'complete' ? ' · Complete' : ''}`}
-  parent={{ title: section.data.title, href: sectionUrl(section.id) }}
->
-  {intro && Intro && (
-    <article class="prose series-intro">
-      <Intro />
-    </article>
-  )}
-  {rows.length > 0 && <h2 class="series-parts-title">The series</h2>}
-  <div class="entry-list">
-    {rows.map(({ post, label }) => (
-      <Entry title={post.data.title} label={label} summary={post.data.summary} href={postUrl(post)} heading="h2" />
-    ))}
-    {rows.length === 0 && <p class="section-description">The first part is on its way.</p>}
-  </div>
-</InteriorLayout>
+<SeriesPage series={series} />

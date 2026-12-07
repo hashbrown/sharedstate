@@ -4,8 +4,10 @@ summary: What this series is about, and a simple map for sorting every idea in i
 section: eli5
 series: mental-models
 intro: true
-published: 2026-12-06
-draft: true
+status: testing
+created: 2026-12-06
+updated: 2026-12-06
+version: '0.4'
 ---
 
 A mental model is a simple picture of how something works. You carry it around in your head and pull it out when you need to make sense of a situation or make a call.

@@ -1,19 +1,24 @@
 ---
-import Entry from '../../components/Entry.astro';
-import InteriorLayout from '../../layouts/InteriorLayout.astro';
-import { getPosts, getSections, listLabel, postUrl, sectionUrl } from '../../lib/writing';
+import Header from '../../components/writing/Header.astro';
+import PostRow from '../../components/writing/PostRow.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPosts, getSections, sectionUrl } from '../../lib/writing';
+import '../../styles/writing.css';
 
 const [posts, sections] = await Promise.all([getPosts(), getSections()]);
-const rows = await Promise.all(posts.map(async (post) => ({ post, label: await listLabel(post) })));
+const sectionNames = new Map(sections.map(({ id, data }) => [id, data.title]));
+const title = 'Words In Order';
+const description = 'Quantum Entanglement: Brain · Bytes · Brain';
 ---
 
-<InteriorLayout title="Words In Order" description="Quantum Entanglement: Brain · Bytes · Brain" sectionIcon="words">
-  <nav class="words-sections" aria-label="Sections">
-    {sections.map((section) => <a href={sectionUrl(section.id)}>{section.data.title}</a>)}
-  </nav>
-  <div class="entry-list">
-    {rows.map(({ post, label }) => (
-      <Entry title={post.data.title} label={label} summary={post.data.summary} href={postUrl(post)} heading="h2" />
-    ))}
+<SiteLayout title={title} description={description}>
+  <div class="writing-page writing-landing">
+    <Header title={title} description={description} icon />
+    <nav class="writing-subnav" aria-label="Sections">
+      {sections.map((section) => <a href={sectionUrl(section.id)}>{section.data.title}</a>)}
+    </nav>
+    <ul class="writing-list" aria-label="Latest posts">
+      {posts.map((post, index) => <PostRow post={post} label={sectionNames.get(post.data.section.id)} featured={index === 0} />)}
+    </ul>
   </div>
-</InteriorLayout>
+</SiteLayout>

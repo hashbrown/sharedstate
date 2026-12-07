@@ -7,36 +7,51 @@ export type Series = CollectionEntry<'series'>;
 export const postUrl = (post: Post) => `/words/${post.id}/`;
 export const sectionUrl = (id: string) => `/words/${id}/`;
 export const seriesUrl = (series: Series) => `/words/${series.data.section.id}/${series.id}/`;
+export const categoryUrl = (series: Series, category: string) => `${seriesUrl(series)}${category}/`;
+
+export const postStatus = (post: Post) => post.data.status ?? (post.data.draft ? 'authoring' : 'shipped');
+export const statusLabels = {
+  authoring: 'Authoring',
+  'in-progress': 'In Progress',
+  testing: 'Testing',
+  shipped: 'Shipped',
+} as const;
 
 /** Changes sorted oldest to newest, whatever order they are written in. */
 export const changeLog = (post: Post) =>
   [...post.data.changes].sort((a, b) => a.date.valueOf() - b.date.valueOf());
 
 export const latestChange = (post: Post) => changeLog(post).at(-1);
-export const version = (post: Post) => latestChange(post)?.version ?? '1.0';
-export const updatedDate = (post: Post) => latestChange(post)?.date ?? post.data.published;
-export const isUpdated = (post: Post) => post.data.changes.length > 0;
+export function version(post: Post) {
+  const current = post.data.version ?? latestChange(post)?.version;
+  if (postStatus(post) === 'shipped') return current ?? '1.0';
+  return current?.startsWith('0.') ? current : '0.1';
+}
 
-/** "Introduction" for a series opener, "Part 3" for a numbered part. */
-export const partLabel = (post: Post) =>
-  post.data.intro ? 'Introduction' : post.data.part ? `Part ${post.data.part}` : undefined;
+// A legacy draft can carry its original date in `published`.
+export const createdDate = (post: Post) => post.data.created ?? post.data.published!;
+export const isUpdated = (post: Post) => !!post.data.updated || post.data.changes.length > 0;
+export function updatedDate(post: Post) {
+  const initial = postStatus(post) === 'shipped' ? post.data.published! : createdDate(post);
+  const updated = post.data.updated;
+  const revised = latestChange(post)?.date;
+  if (updated && revised) return updated > revised ? updated : revised;
+  return updated ?? revised ?? initial;
+}
 
 /** The category entry for a post, looked up in its series. */
 export const categoryOf = (post: Post, series?: Series) =>
   series?.data.categories.find((c) => c.id === post.data.category);
 
-/** A series' published posts in reading order: the intro first, then parts by number. */
-export async function seriesPosts(seriesId: string) {
-  const posts = await getPosts((p) => p.data.series?.id === seriesId);
-  const rank = (p: Post) => (p.data.intro ? 0 : p.data.part ?? Number.MAX_SAFE_INTEGER);
-  return posts.sort((a, b) => rank(a) - rank(b));
-}
+/** Series are listed by latest activity, just like other posts. */
+export const seriesPosts = (seriesId: string, category?: string) =>
+  getPosts((post) => post.data.series?.id === seriesId && (!category || post.data.category === category));
 
 /** Published posts, most recently updated first. Drafts show only in `astro dev`. */
 export async function getPosts(filter: (post: Post) => boolean = () => true) {
   const posts = await getCollection(
     'writing',
-    (post) => (import.meta.env.DEV || !post.data.draft) && filter(post),
+    (post) => (import.meta.env.DEV || postStatus(post) === 'shipped') && filter(post),
   );
   await checkPosts(posts);
   return posts.sort((a, b) => updatedDate(b).valueOf() - updatedDate(a).valueOf());
@@ -93,22 +108,13 @@ export async function getSeries(sectionId?: string) {
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-/** "ELI5 · Mental Models · Part 2", "Notes", etc. */
+/** Section, series and category names for an entry in the writing feed. */
 export async function postLabel(post: Post) {
   const [sections, series] = await Promise.all([getCollection('sections'), getCollection('series')]);
   const parts = [sections.find((s) => s.id === post.data.section.id)?.data.title];
   const s = post.data.series && series.find((x) => x.id === post.data.series!.id);
   if (s) parts.push(s.data.title);
-  parts.push(partLabel(post));
   parts.push(categoryOf(post, s || undefined)?.title);
-  if (post.data.draft) parts.push('Draft');
+  if (postStatus(post) !== 'shipped') parts.push(statusLabels[postStatus(post)]);
   return parts.filter(Boolean).join(' · ');
-}
-
-/** Label plus date, for list rows. */
-export async function listLabel(post: Post) {
-  const when = isUpdated(post)
-    ? `Updated ${formatDate(updatedDate(post))}`
-    : formatDate(post.data.published);
-  return `${await postLabel(post)} · ${when}`;
 }

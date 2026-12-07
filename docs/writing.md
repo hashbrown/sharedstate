@@ -6,7 +6,7 @@
   (for example `src/content/writing/eli5/mental-models/first-principles.md`).
   The URL is always `/words/<file-name>/`, so every file name must be unique.
 - Sections: `src/data/sections.yaml` (Posts, ELI5, Notes). Rename a section by changing its `title`.
-- Series: `src/data/series.yaml`. Add a series here before posting its first part.
+- Series: `src/data/series.yaml`. Add a series here before posting its first article.
 
 ## Front matter
 
@@ -16,20 +16,22 @@ title: First principles
 summary: One sentence shown in lists and under the title.
 section: eli5              # an id from sections.yaml
 series: mental-models      # optional, an id from series.yaml (must belong to the same section)
-part: 1                    # optional, needs a series
 category: mind-traps       # required when the series defines categories (see series.yaml)
-published: 2026-12-10
-draft: true                # optional. Drafts show in `vp run dev` but are left out of the build
-changes:                   # optional revision history. Leave it out until the first real revision
-  - version: '1.1'
-    date: 2027-02-03
-    note: Added a second personal example.
+status: testing            # authoring, in-progress, testing, or shipped
+created: 2026-12-01
+updated: 2026-12-06
+version: '0.4'
+cover:                     # optional; displayed in the post header and listings
+  src: /images/eli5/first-principles.jpg
+  alt: Building blocks stacked in a pyramid.
 ---
 ```
 
-- A series intro uses `intro: true` instead of `part` (and needs no category). It shows at the top of the
-  series page, comes first in the series' previous and next links, and still appears in the feed.
-- A post with no `changes` is v1.0. The latest change sets the version and the "Updated" date.
+- Use `published` for shipped posts. Unshipped posts use `created`, `updated`, and a `0.x` version.
+  Only shipped posts appear in the production build.
+- Legacy entries without `status` use `shipped` when published and `authoring` when marked `draft: true`.
+  Legacy `changes` can still supply the version and latest update date.
+- Series articles can include part numbers in their titles. An entry marked `intro: true` can omit its category.
 - Lists sort by the latest update, so a revised post moves back to the top. For typo fixes, don't add a change.
 - Quote versions (`'1.10'`) so YAML doesn't turn them into numbers.
 - A misspelled section or series fails the build with a message naming the post.
@@ -45,5 +47,5 @@ Until the bucket is set up, images can go in `public/images/` and be linked as `
 
 - `/words/` is every post, newest update first.
 - `/words/<section>/` lists a section's series and posts.
-- `/words/<section>/<series>/` shows the series intro, then the parts in order.
-- Post pages show the version and dates, previous and next links within a series, and the revision history.
+- `/words/<section>/<series>/` lists articles by latest activity and links to category pages when defined.
+- Post pages show the status, version, and applicable dates below the title and optional cover.

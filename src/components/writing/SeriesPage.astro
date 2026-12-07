@@ -1,0 +1,42 @@
+---
+import { getEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { categoryOf, categoryUrl, sectionUrl, seriesPosts, seriesUrl, type Series } from '../../lib/writing';
+import Header from './Header.astro';
+import PostRow from './PostRow.astro';
+import '../../styles/writing.css';
+
+interface Props {
+  series: Series;
+  activeCategory?: string;
+}
+
+const { series, activeCategory } = Astro.props;
+const [section, posts] = await Promise.all([getEntry(series.data.section), seriesPosts(series.id, activeCategory)]);
+const breadcrumbs = [
+  { title: 'Words In Order', href: '/words/' },
+  { title: section.data.title, href: sectionUrl(section.id) },
+];
+const { title, description, categories } = series.data;
+---
+
+<SiteLayout title={title} description={description}>
+  <div class="writing-page writing-series">
+    <Header title={title} description={description} breadcrumbs={breadcrumbs} />
+    {categories.length > 0 && (
+      <nav class="writing-subnav" aria-label="Series categories">
+        <a href={seriesUrl(series)} aria-current={activeCategory ? undefined : 'page'}>All</a>
+        {categories.map((category) => (
+          <a href={categoryUrl(series, category.id)} aria-current={activeCategory === category.id ? 'page' : undefined}>
+            {category.title}
+          </a>
+        ))}
+      </nav>
+    )}
+    {posts.length ? (
+      <ul class="writing-list" aria-label={activeCategory ? categories.find(({ id }) => id === activeCategory)?.title : title}>
+        {posts.map((post) => <PostRow post={post} label={categoryOf(post, series)?.title} />)}
+      </ul>
+    ) : <p class="writing-empty">{activeCategory ? 'No articles in this category yet.' : 'No articles in this series yet.'}</p>}
+  </div>
+</SiteLayout>

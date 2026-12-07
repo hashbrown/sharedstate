@@ -1,0 +1,29 @@
+---
+import {
+  formatDate, isUpdated, postStatus, postUrl, statusLabels, updatedDate, type Post,
+} from '../../lib/writing';
+
+interface Props {
+  post: Post;
+  label?: string;
+  featured?: boolean;
+}
+
+const { post, label, featured } = Astro.props;
+const { cover, summary, title } = post.data;
+const date = updatedDate(post);
+const status = postStatus(post);
+---
+<li class:list={['writing-row', { 'writing-row-featured': featured, 'writing-row-illustrated': cover }]}>
+  {cover && <img src={cover.src} alt="" width="480" height="300" loading={featured ? 'eager' : 'lazy'} decoding="async" />}
+  <div>
+    {(label || status !== 'shipped') && (
+      <p class="writing-label">{[label, status !== 'shipped' && statusLabels[status]].filter(Boolean).join(' · ')}</p>
+    )}
+    <h2><a href={postUrl(post)}>{title}</a></h2>
+    <p class="writing-summary">{summary}</p>
+    <time datetime={date.toISOString().slice(0, 10)}>
+      {(isUpdated(post) || status !== 'shipped') && 'Updated '}{formatDate(date)}
+    </time>
+  </div>
+</li>

@@ -2,12 +2,15 @@
 // One route for both posts (/words/<post>/) and section pages (/words/<section>/),
 // since both are a single path segment under /words/.
 import { getCollection, getEntry, render } from 'astro:content';
-import Entry from '../../components/Entry.astro';
-import InteriorLayout from '../../layouts/InteriorLayout.astro';
+import Header from '../../components/writing/Header.astro';
+import PostDetails from '../../components/writing/PostDetails.astro';
+import PostRow from '../../components/writing/PostRow.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import {
-  changeLog, formatDate, getPosts, getSeries, isUpdated, listLabel, postLabel, postUrl,
-  partLabel, seriesPosts, seriesUrl, updatedDate, version, type Post, type Section,
+  createdDate, getPosts, getSeries, isUpdated, postStatus, sectionUrl, seriesUrl, statusLabels,
+  updatedDate, version, type Post, type Section,
 } from '../../lib/writing';
+import '../../styles/writing.css';
 
 export async function getStaticPaths() {
   const [posts, sections] = await Promise.all([getPosts(), getCollection('sections')]);
@@ -32,83 +35,81 @@ let postView;
 
 if (props.kind === 'section') {
   const { section } = props;
-  const posts = await getPosts((p) => p.data.section.id === section.id);
-  const series = await getSeries(section.id);
-  const seriesRows = await Promise.all(series.map(async (s) => ({
-    series: s,
-    count: (await getPosts((p) => p.data.series?.id === s.id && !p.data.intro)).length,
-  })));
-  const rows = await Promise.all(posts.map(async (post) => ({ post, label: await listLabel(post) })));
-  sectionView = { section, seriesRows, rows };
+  const [posts, series] = await Promise.all([
+    getPosts((post) => post.data.section.id === section.id),
+    getSeries(section.id),
+  ]);
+  const seriesRows = series.map((item) => ({
+    series: item,
+    count: posts.filter((post) => post.data.series?.id === item.id).length,
+  }));
+  sectionView = { section, seriesRows, posts: posts.filter((post) => !post.data.series) };
 } else {
   const { post } = props;
-  const { Content } = await render(post);
-  const label = await postLabel(post);
-  const series = post.data.series ? await getEntry(post.data.series) : undefined;
-  let prev, next;
-  if (series && (post.data.part || post.data.intro)) {
-    const ordered = (await seriesPosts(series.id)).filter((p) => p.data.intro || p.data.part);
-    const i = ordered.findIndex((p) => p.id === post.id);
-    prev = ordered[i - 1];
-    next = ordered[i + 1];
-  }
-  postView = { post, Content, label, series, prev, next };
+  const [{ Content }, section, series] = await Promise.all([
+    render(post),
+    getEntry(post.data.section),
+    post.data.series ? getEntry(post.data.series) : undefined,
+  ]);
+  const breadcrumbs = [words, { title: section.data.title, href: sectionUrl(section.id) }];
+  if (series) breadcrumbs.push({ title: series.data.title, href: seriesUrl(series) });
+  const status = postStatus(post);
+  postView = { post, Content, series, breadcrumbs, status };
 }
 ---
 
 {sectionView && (
-  <InteriorLayout title={sectionView.section.data.title} description={sectionView.section.data.description} parent={words}>
-    {sectionView.seriesRows.length > 0 && (
-      <section class="series-list" aria-label="Series">
-        {sectionView.seriesRows.map(({ series, count }) => (
-          <Entry
-            title={series.data.title}
-            label={`Series · ${count} ${count === 1 ? 'part' : 'parts'}${series.data.status === 'complete' ? ' · Complete' : ''}`}
-            summary={series.data.description}
-            href={seriesUrl(series)}
-            heading="h2"
-          />
-        ))}
-      </section>
-    )}
-    <div class="entry-list">
-      {sectionView.rows.map(({ post, label }) => (
-        <Entry title={post.data.title} label={label} summary={post.data.summary} href={postUrl(post)} heading="h2" />
-      ))}
-      {sectionView.rows.length === 0 && <p class="section-description">Nothing published here yet.</p>}
-    </div>
-  </InteriorLayout>
-)}
-
-{postView && (
-  <InteriorLayout title={postView.post.data.title} description={postView.post.data.summary} label={postView.label} parent={words}>
-    <article class="prose">
-      <p class="post-meta">
-        <span>v{version(postView.post)}</span>
-        <span>Published {formatDate(postView.post.data.published)}</span>
-        {isUpdated(postView.post) && <span>Updated {formatDate(updatedDate(postView.post))}</span>}
-      </p>
-      <postView.Content />
-      {postView.series && (
-        <nav class="series-nav" aria-label="Series navigation">
-          <a class="series-nav-home" href={seriesUrl(postView.series)}>{postView.series.data.title}</a>
-          <div>
-            {postView.prev && <a href={postUrl(postView.prev)}>← {partLabel(postView.prev)}: {postView.prev.data.title}</a>}
-            {postView.next && <a href={postUrl(postView.next)}>{partLabel(postView.next)}: {postView.next.data.title} →</a>}
-          </div>
-        </nav>
-      )}
-      {isUpdated(postView.post) && (
-        <section class="revision-history" aria-labelledby="revision-history">
-          <h2 id="revision-history">Revision history</h2>
-          <ul>
-            {changeLog(postView.post).reverse().map((c) => (
-              <li><span class="revision-meta">v{c.version} · {formatDate(c.date)}</span> {c.note}</li>
+  <SiteLayout title={sectionView.section.data.title} description={sectionView.section.data.description}>
+    <div class="writing-page writing-section">
+      <Header title={sectionView.section.data.title} description={sectionView.section.data.description} breadcrumbs={[words]} />
+      {sectionView.seriesRows.length > 0 && (
+        <section class="writing-collections" aria-labelledby="writing-collections-heading">
+          <h2 id="writing-collections-heading">Series</h2>
+          <ul class="writing-list">
+            {sectionView.seriesRows.map(({ series, count }) => (
+              <li class="writing-series-card">
+                <p class="writing-label">{count} {count === 1 ? 'article' : 'articles'}</p>
+                <h3><a href={seriesUrl(series)}>{series.data.title}</a></h3>
+                <p class="writing-summary">{series.data.description}</p>
+              </li>
             ))}
-            <li><span class="revision-meta">v1.0 · {formatDate(postView.post.data.published)}</span> First published.</li>
           </ul>
         </section>
       )}
-    </article>
-  </InteriorLayout>
+      {sectionView.posts.length > 0 && (
+        <ul class="writing-list" aria-label="Posts">
+          {sectionView.posts.map((post) => <PostRow post={post} />)}
+        </ul>
+      )}
+      {sectionView.seriesRows.length === 0 && sectionView.posts.length === 0 && <p class="writing-empty">No articles yet.</p>}
+    </div>
+  </SiteLayout>
+)}
+
+{postView && (
+  <SiteLayout title={postView.post.data.title} description={postView.post.data.summary}>
+    <div class="writing-page writing-post">
+      <div class:list={['writing-post-top', { 'writing-post-with-cover': postView.post.data.cover }]}>
+        <Header title={postView.post.data.title} description={postView.post.data.summary} breadcrumbs={postView.breadcrumbs} />
+        {postView.post.data.cover && (
+          <img class="writing-post-cover" src={postView.post.data.cover.src} alt={postView.post.data.cover.alt} width="1200" height="960" decoding="async" />
+        )}
+      </div>
+      <PostDetails
+        status={statusLabels[postView.status]}
+        published={postView.status === 'shipped' ? postView.post.data.published : undefined}
+        created={postView.status !== 'shipped' ? createdDate(postView.post) : undefined}
+        updated={postView.status !== 'shipped' || isUpdated(postView.post) ? updatedDate(postView.post) : undefined}
+        version={version(postView.post)}
+      />
+      <article class="prose writing-post-body">
+        <postView.Content />
+        {postView.series && (
+          <nav class="series-nav" aria-label="Series navigation">
+            <a class="series-nav-home" href={seriesUrl(postView.series)}>More in {postView.series.data.title}</a>
+          </nav>
+        )}
+      </article>
+    </div>
+  </SiteLayout>
 )}

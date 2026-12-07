@@ -250,18 +250,6 @@ footer a:hover { text-decoration:underline }
 .signal-cover { position:relative; display:grid; place-items:center; aspect-ratio:3/2; overflow:hidden; border-radius:6px; background:#e0e9df; color:var(--green); font:500 1.65rem var(--serif) }
 .signal-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:var(--paper) }
 .signal-meta { display:flex; flex-wrap:wrap; gap:.2rem .7rem; margin-bottom:.24rem; color:var(--muted); font-size:.8rem; overflow-wrap:anywhere }
-.words-sections { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; margin-bottom:1.4rem; font:650 .82rem/1.4 var(--mono) }
-.words-sections a { color:var(--green) }
-.series-list { margin-bottom:2rem }
-.post-meta { display:flex; flex-wrap:wrap; gap:.2rem 1rem; margin-bottom:1.6rem; color:var(--muted); font:.78rem/1.4 var(--mono) }
 .series-nav { margin-top:2.4rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.95rem }
 .series-nav-home { font:650 .82rem/1.4 var(--mono) }
-.series-nav div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.5rem; margin-top:.6rem }
-.revision-history { margin-top:2.4rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.92rem }
-.revision-history h2 { font-size:1.15rem; margin-bottom:.7rem }
-.revision-history ul { list-style:none; padding:0 }
-.revision-meta { color:var(--muted); font:.78rem/1.4 var(--mono); margin-right:.5rem }
-.series-intro { margin-bottom:2.4rem }
-.series-intro h2 { font-size:1.35rem; margin-block:1.8rem .7rem }
 .prose img { display:block; max-width:100%; height:auto; margin-block:1.4rem }
-.series-parts-title { font-size:1.35rem; margin-bottom:.8rem }

@@ -1,0 +1,25 @@
+---
+import { formatDate } from '../../lib/writing';
+
+interface Props {
+  status: string;
+  published?: Date;
+  created?: Date;
+  updated?: Date;
+  version: string;
+}
+
+const { status, published, created, updated, version } = Astro.props;
+const dates = [
+  { label: 'Published', date: published },
+  { label: 'Created', date: created },
+  { label: 'Updated', date: updated },
+];
+---
+<dl class="writing-post-details" aria-label="Post details">
+  <div><dt>Status</dt><dd><span class="writing-post-status" data-status={status}>{status}</span></dd></div>
+  {dates.map(({ label, date }) => date && (
+    <div><dt>{label}</dt><dd><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></dd></div>
+  ))}
+  <div><dt>Version</dt><dd>v{version}</dd></div>
+</dl>

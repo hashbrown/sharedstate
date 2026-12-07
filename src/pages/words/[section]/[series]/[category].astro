@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import SeriesPage from '../../../../components/writing/SeriesPage.astro';
+import type { Series } from '../../../../lib/writing';
+
+export async function getStaticPaths() {
+  const series = await getCollection('series');
+  return series.flatMap((item) => item.data.categories.map(({ id }) => ({
+    params: { section: item.data.section.id, series: item.id, category: id },
+    props: { series: item, category: id },
+  })));
+}
+
+const { series, category }: { series: Series; category: string } = Astro.props;
+---
+
+<SeriesPage series={series} activeCategory={category} />
