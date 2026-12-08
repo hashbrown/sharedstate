@@ -1,5 +1,8 @@
 ---
 import '../styles/site.css';
+import ThemeSwitcher from '../components/theme-prototype/ThemeSwitcher.astro';
+import themeStyles from '../components/theme-prototype/themes.css?raw';
+import { themes } from '../components/theme-prototype/themes';
 
 interface Props {
   title?: string;
@@ -12,6 +15,7 @@ const {
   showTitleInNav,
   description = 'Writing, curated streams, and projects from Brad Armstrong.',
 } = Astro.props;
+const siteTitle = 'Shared State';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const navigation = [
   { slug: 'words', label: 'Words' },
@@ -31,7 +35,16 @@ const isSectionPage = currentSection && currentPath === currentSection.href.slic
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title ? title + ' · alloneof.me' : 'alloneof.me'}</title>
+    <title>{title ? `${title} · ${siteTitle}` : siteTitle}</title>
+    {import.meta.env.DEV && (
+      <>
+        <script define:vars={{ themeIds: themes.map(({ id }) => id) }}>
+          const themeId = new URL(location.href).searchParams.get('theme');
+          if (themeIds.includes(themeId)) document.documentElement.dataset.themePreview = themeId;
+        </script>
+        <style is:inline set:html={themeStyles}></style>
+      </>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,7 +56,7 @@ const isSectionPage = currentSection && currentPath === currentSection.href.slic
     <header class="site-header">
       <nav class="bar wrap" aria-label="Main navigation">
         <div class="nav-location">
-          <a class="brand" href="/" aria-label="alloneof.me home" aria-current={currentPath === '' ? 'page' : undefined}>alloneof.me</a>
+          <a class="brand" href="/" aria-label={`${siteTitle} home`} aria-current={currentPath === '' ? 'page' : undefined}>{siteTitle}</a>
           {showTitleInNav && title && (
             <span class="nav-page" aria-current="page" title={title}>{title}</span>
           )}
@@ -70,5 +83,6 @@ const isSectionPage = currentSection && currentPath === currentSection.href.slic
       <a href="/about/">Brad Armstrong</a>
       <span>Sample content</span>
     </footer>
+    {import.meta.env.DEV && <ThemeSwitcher />}
   </body>
 </html>

@@ -1,0 +1,177 @@
+/* Five light tan-and-blue palettes for the existing layouts. */
+:root[data-theme-preview="ochre"] {
+  --paper: #f8f3e7;
+  --ink: #252a33;
+  --muted: #57524b;
+  --rule: #cec3ad;
+  --green: #2d4263;
+  --red: #8f4b14;
+  --theme-surface: #efe1c4;
+  --theme-card: #fcf7ec;
+  --theme-tint: #e4e9f1;
+  --theme-words-icon: var(--theme-tint);
+  --theme-words-icon-ink: var(--green);
+  --theme-warm: #e9d5ad;
+  --theme-accent: #a15d22;
+  --theme-edge: var(--green);
+  --theme-plot: #26374e;
+  --theme-plot-ink: #f3e8d2;
+  --theme-plot-grid: #75859a;
+  --theme-plot-down: #edb475;
+  --theme-plot-up: #b6d4eb;
+}
+:root[data-theme-preview="denim"] {
+  --paper: #f0e6d6;
+  --ink: #1d2d3b;
+  --muted: #4b535b;
+  --rule: #baad99;
+  --green: #224c71;
+  --red: #824620;
+  --theme-surface: #d3dfe6;
+  --theme-card: #faf2e6;
+  --theme-tint: #c5d7e3;
+  --theme-warm: #e1c9a7;
+  --theme-accent: #446f8b;
+  --theme-plot: #274960;
+  --theme-plot-ink: #f6eddf;
+  --theme-plot-grid: #809aac;
+  --theme-plot-down: #f0c79b;
+  --theme-plot-up: #add9f0;
+}
+:root[data-theme-preview="cobalt"] {
+  --paper: #fcf7eb;
+  --ink: #172642;
+  --muted: #49546a;
+  --rule: #b8c4dd;
+  --green: #22449d;
+  --red: #81461d;
+  --theme-surface: #e4ebfc;
+  --theme-card: #fffaf0;
+  --theme-tint: #dce6fb;
+  --theme-warm: #edd9b2;
+  --theme-accent: #416ac8;
+  --theme-plot: #253f84;
+  --theme-plot-ink: #f9f2e4;
+  --theme-plot-grid: #8297cc;
+  --theme-plot-down: #f4c482;
+  --theme-plot-up: #bddbff;
+}
+:root[data-theme-preview="slate"] {
+  --paper: #eaddc8;
+  --ink: #282c36;
+  --muted: #494743;
+  --rule: #ae9c82;
+  --green: #374c64;
+  --red: #6d361a;
+  --theme-surface: #e2c8a3;
+  --theme-card: #f1e5d2;
+  --theme-tint: #cad3dc;
+  --theme-warm: #d9b88f;
+  --theme-accent: #74604b;
+  --theme-plot: #3a4b5f;
+  --theme-plot-ink: #f5ebda;
+  --theme-plot-grid: #8192a6;
+  --theme-plot-down: #edb883;
+  --theme-plot-up: #bccee3;
+}
+:root[data-theme-preview="harbor"] {
+  --paper: #eaf0f0;
+  --ink: #19313b;
+  --muted: #455a60;
+  --rule: #b3c6c8;
+  --green: #1d526b;
+  --red: #794521;
+  --theme-surface: #ecdfc8;
+  --theme-card: #f7f3e9;
+  --theme-tint: #d3e5e8;
+  --theme-warm: #e8d5b5;
+  --theme-accent: #427483;
+  --theme-plot: #1f4857;
+  --theme-plot-ink: #f2ece0;
+  --theme-plot-grid: #73929b;
+  --theme-plot-down: #edc195;
+  --theme-plot-up: #a6d8df;
+}
+
+/* Match the existing components whose surfaces have fixed colors. */
+[data-theme-preview]:not([data-theme-preview="current"]) {
+  .hero, .writing-section .writing-heading { background: var(--theme-surface); border-color: var(--rule); }
+  .hero .summary { color: var(--muted); }
+  .plot { background: var(--theme-plot); color: var(--theme-plot-ink); }
+  .plot figcaption { color: inherit; }
+  .plot-grid, .plot-frame { stroke: var(--theme-plot-grid); }
+  .plot-axes { stroke: var(--theme-plot-ink); }
+  .plot-novelty { stroke: var(--theme-plot-down); }
+  .plot-usefulness { stroke: var(--theme-plot-up); }
+  .plot-intersection { fill: var(--theme-plot); stroke: var(--theme-plot-ink); }
+  .plot-labels { fill: var(--theme-plot-ink); }
+  .quotation { background: var(--theme-surface); border-left-color: var(--theme-edge, var(--theme-accent)); }
+  .quote-mark { color: var(--theme-accent); }
+  .quote-author, .shuffle:hover, .shuffle:active { background: var(--theme-tint); color: var(--green); }
+  .section-icon-words {
+    --icon-paper: var(--theme-words-icon, var(--theme-warm));
+    color: var(--theme-words-icon-ink, var(--red));
+  }
+  .section-icon-words .section-icon-mark {
+    background:
+      radial-gradient(circle closest-side, currentColor 95%, transparent) 8% 18% / .07em .07em no-repeat,
+      radial-gradient(circle closest-side, currentColor 95%, transparent) 92% 82% / .07em .07em no-repeat;
+  }
+  .section-icon-signals, .section-icon-software, .signal-cover { background: var(--theme-tint); color: var(--green); }
+  .signal-nav a[aria-current="page"]:hover { outline: 2px solid var(--green); outline-offset: 2px; }
+  .writing-series-card { background: var(--theme-card); border-top-color: var(--theme-accent); }
+  &[data-theme-preview="ochre"] .writing-series-card {
+    border-top: 1px solid var(--rule);
+    border-left: 4px solid var(--theme-edge);
+  }
+  .writing-row-featured { background: var(--theme-warm); }
+  .writing-row img, .writing-post-cover { background: var(--theme-surface); }
+  .writing-post-status { background: var(--theme-tint); color: var(--green); }
+  .writing-post-status[data-status="Testing"] { background: var(--theme-warm); color: var(--red); }
+  .writing-post-status[data-status="In Progress"] { background: var(--theme-surface); color: var(--green); }
+  .writing-post-status[data-status="Authoring"] { background: var(--theme-card); color: var(--muted); }
+}
+
+/* The preview controls use a constant palette for easy comparison. */
+[data-theme-preview] body { padding-bottom: 7rem; }
+[data-theme-preview] astro-dev-toolbar { display: none; }
+.theme-switcher {
+  color-scheme: dark;
+  position: fixed;
+  inset: auto auto 1rem 50%;
+  translate: -50% 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem .9rem;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  padding: .35rem .5rem;
+  border: 1px solid #737783;
+  border-radius: .7rem;
+  background: #242631;
+  color: #f7f3f8;
+  box-shadow: 0 6px 24px #0d0d144d;
+  font: 650 .76rem/1.2 var(--sans);
+}
+.theme-switcher nav, .theme-switcher-controls { display: flex; align-items: center; gap: .15rem; }
+.theme-switcher :is(a, button, select) {
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: .3rem .52rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.theme-switcher :is(a, button, select):hover { border-color: #a3a5b4; color: inherit; }
+.theme-switcher a[aria-current="page"] { background: #ede9f3; color: #242631; }
+.theme-switcher :is(button, select) { background: #383b48; }
+.theme-switcher button { min-width: 2.25rem; font-size: 1rem; }
+.theme-switcher select { display: block; cursor: pointer; }
+.theme-switcher :focus-visible { outline-color: #f9cf88; outline-offset: 2px; }
+.theme-switcher-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

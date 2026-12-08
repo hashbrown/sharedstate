@@ -1,0 +1,103 @@
+---
+import { themes } from './themes';
+
+const pages = [
+  { title: 'Home', href: '/' },
+  { title: 'ELI5', href: '/words/eli5/' },
+  { title: 'Post', href: '/words/a-mental-model-for-mental-models/' },
+  { title: 'Signal', href: '/signals/' },
+  { title: 'Lab', href: '/software/' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<aside class="theme-switcher" aria-label="Color theme preview" hidden>
+  <nav aria-label="Theme sample pages">
+    {pages.map(({ title, href }) => (
+      <a href={href} aria-current={path === href.slice(0, -1) ? 'page' : undefined}>{title}</a>
+    ))}
+  </nav>
+  <div class="theme-switcher-controls">
+    <button type="button" data-theme-step="-1" aria-label="Previous theme">←</button>
+    <select aria-label="Color theme">
+      {themes.map(({ id, name }) => <option value={id}>{name}</option>)}
+    </select>
+    <button type="button" data-theme-step="1" aria-label="Next theme">→</button>
+    <span role="status" class="theme-switcher-status"></span>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (!root.dataset.themePreview) return;
+    const switcher = document.querySelector('.theme-switcher');
+    const select = switcher.querySelector('select');
+    const announcement = switcher.querySelector('[role="status"]');
+    const options = Array.from(select.options);
+    const originalLinks = new Map();
+
+    function sync() {
+      const id = new URL(location.href).searchParams.get('theme');
+      const selected = options.find((option) => option.value === id);
+      if (selected) root.dataset.themePreview = id;
+      else delete root.dataset.themePreview;
+
+      switcher.hidden = !selected;
+      if (selected) select.value = id;
+
+      for (const [link, href] of originalLinks) {
+        const url = new URL(href, location.href);
+        if (selected) url.searchParams.set('theme', id);
+        link.href = url.pathname + url.search + url.hash;
+      }
+    }
+
+    function choose(id) {
+      const url = new URL(location.href);
+      url.searchParams.set('theme', id);
+      history.replaceState(history.state, '', url);
+      sync();
+      announcement.textContent = select.selectedOptions[0].textContent + ' selected';
+    }
+
+    function cycle(step) {
+      const index = (select.selectedIndex + step + options.length) % options.length;
+      choose(options[index].value);
+    }
+
+    // Keep the palette when following site navigation, including server-rendered islands.
+    function trackLinks(container) {
+      for (const link of container.querySelectorAll('a[href]')) {
+        if (originalLinks.has(link)) continue;
+        const href = link.getAttribute('href');
+        const url = new URL(link.href, location.href);
+        if (url.origin === location.origin && url.pathname.endsWith('/') && !href.startsWith('#')) {
+          originalLinks.set(link, href);
+        }
+      }
+    }
+
+    select.addEventListener('change', () => choose(select.value));
+    for (const button of switcher.querySelectorAll('[data-theme-step]')) {
+      button.addEventListener('click', () => cycle(Number(button.dataset.themeStep)));
+    }
+
+    window.addEventListener('popstate', sync);
+    document.addEventListener('keydown', (event) => {
+      if (switcher.hidden || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      cycle(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
+    trackLinks(document);
+    sync();
+    const main = document.querySelector('main');
+    new MutationObserver(() => {
+      if (switcher.hidden) return;
+      trackLinks(main);
+      sync();
+    }).observe(main, { childList: true, subtree: true });
+  })();
+</script>
