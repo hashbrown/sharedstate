@@ -1,0 +1,52 @@
+src/components/theme-prototype/themes.ts
+  s_9daab8ff14fdaf::t_1201c2dfe3889f 1-4,9
+  s_9daab8ff14fdaf::t_f4af103af77af6 5-8
+src/styles/writing.css
+  s_9daab8ff14fdaf::t_be11eda9f16eae 138
+src/components/theme-prototype/themes.css
+  s_9daab8ff14fdaf::t_75428326f05021 13,111-114,117-118
+  s_9daab8ff14fdaf::t_1201c2dfe3889f 2-11,14-15,17-22,40,58,76,94-107,109-110,115-116,119-121,127-177
+  s_9daab8ff14fdaf::t_a5842d3cf03294 12
+  s_9daab8ff14fdaf::t_8114eded6b87de 16,108
+  s_9daab8ff14fdaf::t_7de4b61fca2df4 122-126
+  s_9daab8ff14fdaf::t_ae559401404c16 1
+  s_9daab8ff14fdaf::t_5af4c0a029c43e 23-25,37-39
+  s_9daab8ff14fdaf::t_bcc8c3f32ebcc3 41-43,55-57
+  s_9daab8ff14fdaf::t_44d75c77c34c84 59-61,73-75
+  s_9daab8ff14fdaf::t_b15571991dbdf5 77-79,91-93
+  s_291c3379a4aa34::t_372983ad48b818 26-36,44-54,62-72,80-90
+src/components/writing/PostDetails.astro
+  s_9daab8ff14fdaf::t_15323beeec2742 20
+src/components/theme-prototype/ThemeSwitcher.astro
+  s_9daab8ff14fdaf::t_1201c2dfe3889f 1-31,33-95,102-103
+  s_9daab8ff14fdaf::t_2a493512af8d8f 32,96-101
+src/layouts/SiteLayout.astro
+  s_9daab8ff14fdaf::t_4855a046b9bc6e 3-5,39-47,86
+  s_9daab8ff14fdaf::t_43af3f29bc26d6 18,38,59
+src/components/HeroChart.astro
+  s_9daab8ff14fdaf::t_ebb726ff203123 3-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ff9683c6bad5bade645758db56fe628acb5103bd",
+  "prompts": {},
+  "sessions": {
+    "s_291c3379a4aa34": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2533a-3366-73a2-a3a2-547b067bdfbb",
+        "model": "unknown"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    },
+    "s_9daab8ff14fdaf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24d47-f2c9-7311-bf44-3cac3d198794",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
