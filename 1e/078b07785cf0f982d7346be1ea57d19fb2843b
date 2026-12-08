@@ -1,0 +1,23 @@
+src/styles/writing.css
+  s_9daab8ff14fdaf::t_6f88cc3180f29d 50,71,85,94,100,110,139-142
+src/styles/site.css
+  s_9daab8ff14fdaf::t_6f88cc3180f29d 3-12,22,24,46,55,57,59-61,63-64,68,76,80,82-83,85-86,88,106,153,158-159,186,236,243-244,249-250,254
+src/components/HeroChart.astro
+  s_9daab8ff14fdaf::t_6f88cc3180f29d 3-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1e078b07785cf0f982d7346be1ea57d19fb2843b",
+  "prompts": {},
+  "sessions": {
+    "s_9daab8ff14fdaf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24d47-f2c9-7311-bf44-3cac3d198794",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
