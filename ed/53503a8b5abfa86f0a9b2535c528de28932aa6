@@ -1,0 +1,27 @@
+src/content/writing/the-tools-we-keep.md
+  s_1519823694c4e4::t_d3698708f58c97 4
+README.md
+  s_1519823694c4e4::t_cfd1647eed1455 24-25,27
+  s_1519823694c4e4::t_d3698708f58c97 26
+src/pages/index.astro
+  s_1519823694c4e4::t_cfd1647eed1455 11,14
+  s_1519823694c4e4::t_d3698708f58c97 2,12,15,24-34
+src/data/sections.yaml
+  s_1519823694c4e4::t_d3698708f58c97 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ed53503a8b5abfa86f0a9b2535c528de28932aa6",
+  "prompts": {},
+  "sessions": {
+    "s_1519823694c4e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a267db-630e-7931-b11a-cb3ee7f62811",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
