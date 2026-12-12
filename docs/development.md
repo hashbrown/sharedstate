@@ -41,11 +41,11 @@ npx wrangler login
 npx wrangler versions upload --preview-alias dev
 ```
 
-Open the Version URL printed by Wrangler. It will have the form `dev-sharedstate.<account-subdomain>.workers.dev`. This is a hosted preview of a release candidate. The public hostname keeps serving its active deployment. Version URLs are public by default. If you want private review, protect the Version URLs with Cloudflare Access before uploading. [Cloudflare Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
+Open the [dev version URL](https://dev-sharedstate.hashbrown1.workers.dev) or use the version-specific URL printed by Wrangler. The public hostname keeps serving its active deployment. Version URLs are public by default. If you want private review, protect the Version URLs with Cloudflare Access before uploading. [Cloudflare Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
 
 ## GitHub builds and releases
 
-In the `sharedstate` Worker’s **Settings → Build**, connect `hashbrown/sharedstate` and use these settings. Until the repository is connected, use the manual upload above.
+The `sharedstate` Worker is connected to `hashbrown/sharedstate` with the settings below. If Cloudflare reports that the project is disconnected, open **Settings → Builds → Manage** and check that the installed Cloudflare GitHub app has access to `hashbrown/sharedstate`. GitHub manages repository access separately from signing in to the app. [Cloudflare GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/#manage-access)
 
 | Setting | Value |
 | --- | --- |
