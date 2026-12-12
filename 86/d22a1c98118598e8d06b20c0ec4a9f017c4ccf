@@ -1,0 +1,28 @@
+src/styles/site.css
+  s_1519823694c4e4::t_d5d247778311b3 77
+AGENTS.md
+  s_1519823694c4e4::t_afd6efaf0172f4 1,3,25,29,31
+  s_1519823694c4e4::t_df8e4ee0383bc3 32-33
+docs/writing.md
+  s_1519823694c4e4::t_d5d247778311b3 25,42-44
+README.md
+  s_1519823694c4e4::t_e53e19285f88d7 5,16-22
+  s_1519823694c4e4::t_afd6efaf0172f4 3,23-26
+  s_1519823694c4e4::t_e3be5ca5f06d90 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "86d22a1c98118598e8d06b20c0ec4a9f017c4ccf",
+  "prompts": {},
+  "sessions": {
+    "s_1519823694c4e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a267db-630e-7931-b11a-cb3ee7f62811",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
