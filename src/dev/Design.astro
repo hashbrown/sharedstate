@@ -1,0 +1,260 @@
+---
+import { getCollection } from 'astro:content';
+import Entry from '../components/Entry.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import QuoteShuffle from '../components/QuoteShuffle.astro';
+import SectionIcon from '../components/SectionIcon.astro';
+import SignalFeed from '../components/SignalFeed.astro';
+import PostDetails from '../components/writing/PostDetails.astro';
+import PostFrame from '../components/writing/PostFrame.astro';
+import PostRow from '../components/writing/PostRow.astro';
+import { streams } from '../data/signal';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getPosts, statusLabels } from '../lib/writing';
+import { Content } from './editorial.md';
+
+const [posts, projects] = await Promise.all([
+  getPosts((post) => !post.data.draft),
+  getCollection('projects'),
+]);
+const title = 'Design specimen';
+const description = 'Editorial typography, visual foundations, and component states.';
+const proseSamples = [
+  { title: 'Shared prose', context: 'About and Lab project pages', words: false },
+  { title: 'Words In Order', context: 'Article body with the Words typography applied', words: true },
+];
+const diagram = '/images/eli5/mental-models-2x2.svg';
+const date = new Date('2026-12-06');
+const colors = [
+  ['paper', 'Page background'],
+  ['ink', 'Primary text', 'paper'],
+  ['muted', 'Secondary text', 'paper'],
+  ['rule', 'Dividers and borders'],
+  ['accent', 'Links and selected controls', 'accent-tint'],
+  ['accent-warm', 'Hover, focus, and testing', 'warm-surface'],
+  ['surface', 'Callout and hero'],
+  ['card', 'Quiet card'],
+  ['accent-tint', 'Icon and status surface'],
+  ['warm-surface', 'Featured surface'],
+];
+const icons = [['words', 'Words In Order'], ['signals', 'Signals'], ['software', 'The Lab']] as const;
+const measurements = [
+  ['Display title', '.writing-heading h1', 'font-size'],
+  ['Display weight', '.writing-heading h1', 'font-weight'],
+  ['Display letter spacing', '.writing-heading h1', 'letter-spacing'],
+  ['Article text', '.writing-post-body', 'font-size'],
+  ['Article line height', '.writing-post-body', 'line-height'],
+  ['Shared prose word spacing', '.specimen-prose .prose > p', 'word-spacing'],
+  ['Words article word spacing', '.writing-post-body > p', 'word-spacing'],
+  ['Metadata text', '.writing-post-details', 'font-size'],
+  ['Metadata emphasis', '.writing-post-details dd', 'font-weight'],
+  ['Article spacing', '.writing-page', '--writing-space'],
+  ['Quote padding', '.quotation', 'padding-inline-start'],
+  ['Entry spacing', '.entry', 'padding-block-start'],
+  ['Site shell width', 'main.wrap', 'width'],
+  ['Article width', '.writing-post-body', 'width'],
+  ['Article measure limit', '.writing-page', '--writing-reading-width'],
+  ['Icon border', '.section-icon', 'border-top-width'],
+  ['Icon radius', '.section-icon', 'border-top-left-radius'],
+];
+const stream = streams[0];
+---
+
+<SiteLayout {title} {description}>
+  <nav class="specimen-nav" aria-label="Specimen sections">
+    <a href="#markdown-article-example">Markdown article example</a>
+    <a href="#prose-styles">Prose styles</a>
+    <a href="#blockquotes">Blockquotes</a>
+    <a href="#tables">Tables</a>
+    <a href="#captions">Captions</a>
+    <a href="#foundations">Foundations</a>
+    <a href="#patterns">Components</a>
+    <a href="#islands">Server islands</a>
+  </nav>
+
+  <details class="specimen-guide">
+    <summary>How to adjust these examples</summary>
+    <p>Open the named file in your editor, search for the setting, and save. The specimen updates while the dev server runs.</p>
+    <dl>
+      <div>
+        <dt>Give titles more breathing room</dt>
+        <dd>In <code>src/styles/site.css</code>, search for <code>--tracking-display</code>. Try changing <code>-.025em</code> to <code>-.01em</code>. A number closer to zero leaves more room between letters. For smaller headings, look for <code>--tracking-heading</code>.</dd>
+      </div>
+      <div>
+        <dt>Adjust the space between words</dt>
+        <dd>In <code>src/styles/site.css</code>, search for <code>word-spacing</code>. The first value, <code>-.025em</code>, pulls words slightly closer together in shared prose. Use <code>0</code> for the font’s usual spacing. Compare the result under <a href="#prose-styles">Prose styles</a>.</dd>
+      </div>
+      <div>
+        <dt>Give table columns more room</dt>
+        <dd>In the same file, search for <code>.prose :is(th, td)</code>. Its <code>padding</code> sets the space inside every cell. The first value is top and bottom. The second controls left and right. Its last number, <code>.85rem</code>, caps the space on desktop. Try <code>1rem</code>.</dd>
+      </div>
+      <div>
+        <dt>Make blockquotes stand out more</dt>
+        <dd>Search for <code>.prose blockquote</code>. The <code>3px</code> in <code>border-inline-start</code> controls the thickness of the blue line. Try <code>4px</code> to make it stronger.</dd>
+      </div>
+    </dl>
+    <p>To change the sample text, edit <code>src/dev/editorial.md</code>. Style edits in <code>site.css</code> also apply to real pages.</p>
+  </details>
+
+  <PostFrame {title} {description}
+    breadcrumbs={[{ title: 'Words In Order', href: '/words/' }, { title: 'ELI5', href: '/words/eli5/' }]}
+    cover={{ src: diagram, alt: 'Two-by-two grid for sorting mental models' }}
+    details={{ status: statusLabels.testing, created: date, updated: date, version: '0.4' }}
+    series={{ title: 'Mental Models', href: '/words/eli5/mental-models/' }}>
+    <Content />
+  </PostFrame>
+
+  <section class="specimen-section" aria-labelledby="prose-styles">
+    <header class="section-head"><h2 id="prose-styles">Prose styles</h2></header>
+    <p class="specimen-prose-note">Both samples use the shared prose rules. The Words sample also uses the serif body type and reading measure from its article layout.</p>
+    <div class="specimen-prose">
+      {proseSamples.map(({ title, context, words }) => (
+        <div>
+          <h3>{title}</h3>
+          <p class="specimen-prose-context">{context}</p>
+          <div class:list={['prose', { 'writing-post-body': words }]}>
+            <p>A useful tool should fit the work you already do. An easy way to tell is to try it on a task you know well and see what it makes easier.</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="specimen-section" aria-labelledby="foundations">
+    <header class="section-head"><h2 id="foundations">Foundations</h2></header>
+    <h3 id="color-roles">Color roles</h3>
+    <ul class="specimen-grid">
+      {colors.map(([token, role, background]) => (
+        <li class="specimen-swatch">
+          <span class="specimen-color" style={`background-color:var(--${token})`} aria-hidden="true"></span>
+          <span>{role}</span>
+          <code>--{token}</code>
+          <code data-token={`--${token}`}></code>
+          {background && (
+            <small>
+              <span class="specimen-color-pair" style={`color:var(--${token});background-color:var(--${background})`} aria-hidden="true">Aa</span>
+              Text on <code>--{background}</code>
+            </small>
+          )}
+        </li>
+      ))}
+    </ul>
+    <h3>Type families</h3>
+    <dl class="specimen-types">
+      {['serif', 'sans', 'mono'].map((family) => (
+        <div style={`font-family: var(--${family})`}>
+          <dt><code>--{family}</code></dt><dd data-token={`--${family}`}></dd>
+        </div>
+      ))}
+    </dl>
+    <h3>Measurements at this viewport</h3>
+    <dl class="specimen-measures">
+      {measurements.map(([label, selector, property]) => (
+        <div><dt>{label}</dt><dd data-measure={property} data-selector={selector}></dd></div>
+      ))}
+    </dl>
+    <h3>Section marks</h3>
+    <ul class="specimen-icons">
+      {icons.map(([section, label]) => <li><SectionIcon {section} />{label}</li>)}
+    </ul>
+  </section>
+
+  <section class="specimen-section" aria-labelledby="patterns">
+    <header class="section-head"><h2 id="patterns">Components</h2></header>
+    <h3>Article entries</h3>
+    <ul class="writing-list" aria-label="Article entries">
+      {posts.slice(0, 2).map((post, index) => (
+        <PostRow post={index === 0 ? { ...post, data: { ...post.data, cover: { src: diagram, alt: '' } } } : post}
+          featured={index === 0} />
+      ))}
+    </ul>
+    <h3>Article metadata</h3>
+    <div class="specimen-status">
+      <PostDetails status={statusLabels.authoring} created={date} version="0.1" />
+      <PostDetails status={statusLabels['in-progress']} created={date} updated={date} version="0.2" />
+      <PostDetails status={statusLabels.shipped} published={date} version="1.0" />
+    </div>
+    <h3>Project entries</h3>
+    <div class="entry-list">
+      {projects.sort((a, b) => a.data.order - b.data.order).map(({ id, data }) => (
+        <Entry title={data.title} label={data.label} summary={data.summary} href={`/software/${id}/`} project />
+      ))}
+    </div>
+    <h3>Quote and controls</h3>
+    <p>Tab to the shuffle button to see keyboard focus, then activate it to change the quote. Links between pages use the shared navigation transition when motion is allowed.</p>
+    <QuoteShuffle />
+  </section>
+
+  <section class="specimen-section" aria-labelledby="islands">
+    <header class="section-head"><h2 id="islands">Server islands</h2></header>
+    <h3>Fallback, empty, and error examples</h3>
+    <dl class="specimen-states">
+      <div><dt>Loading · Signals</dt><dd class="signal-loading">Loading feed…</dd></div>
+      <div><dt>Empty · Signals</dt><dd class="signal-loading">This feed has no articles yet.</dd></div>
+      <div><dt>Error · The Lab</dt><dd class="github-activity-status">GitHub activity is temporarily unavailable.</dd></div>
+    </dl>
+    <div class="specimen-live">
+      <div>
+        <h3>Live Signals feed</h3>
+        <p><a href={stream.href}>Open {stream.label} with its selected navigation</a></p>
+        <SignalFeed streamId={stream.id} server:defer>
+          <p slot="fallback" class="signal-loading" role="status">Loading feed…</p>
+        </SignalFeed>
+      </div>
+      <div>
+        <h3>Live GitHub activity</h3>
+        <GitHubActivity server:defer>
+          <p slot="fallback" class="github-activity-status" role="status">Loading GitHub activity…</p>
+        </GitHubActivity>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  function updateMeasurements() {
+    const root = getComputedStyle(document.documentElement);
+    document.querySelectorAll<HTMLElement>('[data-token]').forEach((label) => {
+      label.textContent = root.getPropertyValue(label.dataset.token ?? '').trim();
+    });
+    document.querySelectorAll<HTMLElement>('[data-measure][data-selector]').forEach((label) => {
+      const element = document.querySelector(label.dataset.selector ?? '');
+      if (element) label.textContent = getComputedStyle(element).getPropertyValue(label.dataset.measure ?? '').trim();
+    });
+  }
+
+  updateMeasurements();
+  window.addEventListener('resize', updateMeasurements);
+</script>
+
+<style>
+  .specimen-nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; padding-block-start: 1.25rem; color: var(--accent); }
+  .specimen-guide { max-width: 72ch; margin-block-start: .75rem; }
+  .specimen-guide summary { color: var(--accent); cursor: pointer; }
+  .specimen-guide p { margin-block-start: .6rem; }
+  .specimen-guide dl { display: grid; gap: .6rem; margin-block: .6rem; }
+  .specimen-guide dt { font-weight: 650; }
+  .specimen-guide dd { margin-inline-start: 0; }
+  .specimen-section { margin-block: 2rem 3rem; }
+  .specimen-section > h3 { margin-block: 1.5rem .65rem; }
+  .specimen-grid, .specimen-icons { list-style: none; margin: 0; padding: 0; }
+  .specimen-grid, .specimen-measures, .specimen-states, .specimen-live, .specimen-prose {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+  }
+  .specimen-swatch { display: grid; gap: .25rem; min-width: 0; align-content: start; }
+  .specimen-color { min-height: 3.5rem; border: 1px solid var(--rule); border-radius: .4rem; }
+  .specimen-color-pair { display: inline-block; padding: .1rem .35rem; border: 1px solid var(--rule); border-radius: .25rem; }
+  .specimen-types div, .specimen-measures div { border-bottom: 1px solid var(--rule); padding-block: .35rem; }
+  .specimen-types dd, .specimen-measures dd, .specimen-states dd { margin-inline-start: 0; overflow-wrap: anywhere; }
+  .specimen-measures dt, .specimen-states dt { font-weight: 650; }
+  .specimen-icons { --section-icon-size: 3.25rem; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .specimen-icons li { display: flex; align-items: center; gap: .5rem; }
+  .specimen-status { display: grid; gap: .65rem; }
+  .specimen-live, .specimen-prose { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .specimen-live > div { min-width: 0; }
+  .specimen-live h3 { margin-block-end: .65rem; }
+  .specimen-prose-note { margin-block: .65rem 1.25rem; }
+  .specimen-prose-context { color: var(--muted); margin-block: .25rem .65rem; }
+</style>

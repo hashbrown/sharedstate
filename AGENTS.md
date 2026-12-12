@@ -24,6 +24,10 @@ Read the [Vite+ reference](https://viteplus.dev/llms-full.txt) for CLI behavior,
 - `src/content/projects/` holds Lab entries. All frontmatter schemas live in `src/content.config.ts`.
 - `src/data/signal.ts` holds the curated Signals streams and feed URLs.
 
+## Presentation
+
+Reuse the color and type roles in [site.css](src/styles/site.css). Apply general design changes to the shared styles and reserve section-specific overrides for requested differences. Use `.prose` for shared editorial rules. Use `vp run dev` and open `/dev/design/` to check the [design specimen](src/dev/Design.astro). Keep its route and fixtures in `src/dev/` outside publishing collections.
+
 ## Hosting
 
 Cloudflare Workers Builds is connected to `hashbrown/sharedstate`. A push to `main` runs `npm run build` and uploads a candidate with `npx wrangler versions upload --preview-alias dev`. The Astro Cloudflare adapter writes the public files to `dist/client/` and the generated Worker deployment config to `dist/server/`.

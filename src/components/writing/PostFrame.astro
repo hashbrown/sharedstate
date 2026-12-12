@@ -1,0 +1,33 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Header from './Header.astro';
+import PostDetails from './PostDetails.astro';
+import '../../styles/writing.css';
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs: NonNullable<ComponentProps<typeof Header>['breadcrumbs']>;
+  cover?: { src: string; alt: string };
+  details: ComponentProps<typeof PostDetails>;
+  series?: { title: string; href: string };
+}
+
+const { title, description, breadcrumbs, cover, details, series } = Astro.props;
+---
+
+<div class="writing-page writing-post">
+  <div class:list={['writing-post-top', { 'writing-post-with-cover': cover }]}>
+    <Header {title} {description} {breadcrumbs} />
+    {cover && <img class="writing-post-cover" src={cover.src} alt={cover.alt} width="1200" height="960" decoding="async" />}
+  </div>
+  <PostDetails {...details} />
+  <article class="prose writing-post-body">
+    <slot />
+    {series && (
+      <nav class="series-nav" aria-label="Series navigation">
+        <a class="series-nav-home" href={series.href}>More in {series.title}</a>
+      </nav>
+    )}
+  </article>
+</div>

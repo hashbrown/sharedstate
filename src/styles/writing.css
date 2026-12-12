@@ -20,7 +20,7 @@
 .writing-page > .writing-breadcrumbs { margin-bottom: calc(-.55 * var(--writing-space)); }
 .writing-heading h1 {
   font-size: clamp(2.5rem, 6.2vw, 5.3rem);
-  letter-spacing: -.062em;
+  letter-spacing: var(--tracking-display);
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -70,7 +70,7 @@
   border-radius: .38rem;
   background: var(--surface);
 }
-.writing-row h2, .writing-series-card h3 { font-size: clamp(1.35rem, 2.75vw, 2.05rem); letter-spacing: -.036em; }
+.writing-row h2, .writing-series-card h3 { font-size: clamp(1.35rem, 2.75vw, 2.05rem); letter-spacing: var(--tracking-heading); }
 .writing-row h2 a, .writing-series-card h3 a { text-decoration: none; }
 .writing-row h2 a:hover, .writing-series-card h3 a:hover { text-decoration: underline; }
 .writing-label, .writing-row time { color: var(--muted); font: .75rem/1.45 var(--mono); }
@@ -114,6 +114,7 @@
   display: grid;
   gap: 1rem var(--writing-space);
 }
+.writing-post { grid-template-columns: minmax(0, 1fr); }
 .writing-post-top .writing-heading { grid-area: heading; }
 .writing-post-top .writing-breadcrumbs { grid-area: breadcrumbs; }
 .writing-post-top { grid-template: "breadcrumbs" "heading" / minmax(0, 1fr); }
@@ -140,8 +141,9 @@
 .writing-post-status[data-status="Testing"] { color: var(--accent-warm); background: var(--warm-surface); }
 .writing-post-status[data-status="In Progress"] { color: var(--accent); background: var(--surface); }
 .writing-post-status[data-status="Authoring"] { color: var(--muted); background: var(--card); }
-.writing-post-body { max-width: var(--writing-reading-width); font: clamp(1.12rem, 2.2vw, 1.29rem)/1.68 var(--serif); }
+.prose.writing-post-body { max-width: var(--writing-reading-width); font: clamp(1.12rem, 2.2vw, 1.29rem)/1.68 var(--serif); overflow-wrap: anywhere; }
 .writing-post-body :is(h2, h3) { margin-block: 1.5em .45em; }
+.writing-post-body pre { overflow-x: auto; }
 
 @media (min-width: 43rem) {
   .writing-row-featured.writing-row-illustrated { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }

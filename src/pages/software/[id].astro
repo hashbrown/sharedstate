@@ -2,11 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import InteriorLayout from '../../layouts/InteriorLayout.astro';
 
-// Lab project pages. Words In Order posts have their own routes in src/pages/words/.
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
   return entries.map((entry) => ({
-    params: { section: 'software', id: entry.id },
+    params: { id: entry.id },
     props: { entry, parent: { title: 'Lab', href: '/software/' } },
   }));
 }
