@@ -27,8 +27,9 @@ cover:                     # optional; displayed in the post header and listings
 ---
 ```
 
+- `status` tells readers how complete the post is. Posts can appear in the production build at any status.
+- Use `draft: true` for private drafts that should appear only during local development.
 - Use `published` for shipped posts. Unshipped posts use `created`, `updated`, and a `0.x` version.
-  Only shipped posts appear in the production build.
 - Legacy entries without `status` use `shipped` when published and `authoring` when marked `draft: true`.
   Legacy `changes` can still supply the version and latest update date.
 - Series articles can include part numbers in their titles. An entry marked `intro: true` can omit its category.

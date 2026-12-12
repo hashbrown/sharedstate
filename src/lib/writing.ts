@@ -47,11 +47,11 @@ export const categoryOf = (post: Post, series?: Series) =>
 export const seriesPosts = (seriesId: string, category?: string) =>
   getPosts((post) => post.data.series?.id === seriesId && (!category || post.data.category === category));
 
-/** Published posts, most recently updated first. Drafts show only in `astro dev`. */
+/** Visible posts, most recently updated first. Private drafts show only in `astro dev`. */
 export async function getPosts(filter: (post: Post) => boolean = () => true) {
   const posts = await getCollection(
     'writing',
-    (post) => (import.meta.env.DEV || postStatus(post) === 'shipped') && filter(post),
+    (post) => (import.meta.env.DEV || !post.data.draft) && filter(post),
   );
   await checkPosts(posts);
   return posts.sort((a, b) => updatedDate(b).valueOf() - updatedDate(a).valueOf());
