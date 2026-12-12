@@ -1,0 +1,19 @@
+docs/development.md
+  s_1519823694c4e4::t_21dbbabacb47cd 56,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b69139a52ebf3e268c02203871da16d715a52ef8",
+  "prompts": {},
+  "sessions": {
+    "s_1519823694c4e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a267db-630e-7931-b11a-cb3ee7f62811",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
