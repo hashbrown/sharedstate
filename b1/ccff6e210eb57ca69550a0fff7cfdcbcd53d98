@@ -1,0 +1,36 @@
+README.md
+  s_1519823694c4e4::t_7e8420cc9743fd 1-2,4-17
+  s_1519823694c4e4::t_b6244d77b31adf 3
+docs/development.md
+  s_1519823694c4e4::t_b6244d77b31adf 14
+  s_1519823694c4e4::t_7e8420cc9743fd 1-13,15-47,49-57
+  s_1519823694c4e4::t_9ec3569e0f6c97 48
+src/data/github-activity.ts
+  s_1519823694c4e4::t_9ec3569e0f6c97 4
+package.json
+  s_1519823694c4e4::t_fd15ac2fb60e26 15-17
+wrangler.jsonc
+  s_1519823694c4e4::t_990f081322f791 1-3,5,7-10
+  s_1519823694c4e4::t_7b6ca9fceee138 6
+  s_1519823694c4e4::t_07fbb2ebf3962a 4
+AGENTS.md
+  s_1519823694c4e4::t_7b6ca9fceee138 29-31
+package-lock.json
+  s_1519823694c4e4::t_362ff559032ed5 12-14,2813,2987,3133,3351,3677,4472,5115,5175,5901
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b1ccff6e210eb57ca69550a0fff7cfdcbcd53d98",
+  "prompts": {},
+  "sessions": {
+    "s_1519823694c4e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a267db-630e-7931-b11a-cb3ee7f62811",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
