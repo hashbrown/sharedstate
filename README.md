@@ -21,9 +21,9 @@ Open the URL printed in the terminal, usually `http://localhost:4321`.
 
 To check the built site, stop the dev server and run `vp run build` followed by `vp run preview`. Posts marked `draft: true` appear only in `vp run dev`.
 
-### Change the featured post
+### Change the featured entry
 
-Set `section: featured` in a standalone article’s front matter. The homepage shows the most recently updated visible article in Featured, and `/words/featured/` lists the full section. To feature one specific article, move the previous one back to its usual section, such as `posts`. Preview the homepage with `vp run dev`.
+Set `featured: true` in the front matter of a Words In Order article or Lab project. The entry keeps its usual section and URL. The homepage has one featured slot, so remove the flag from the previous entry when you rotate it. Preview the homepage with `vp run dev`. A Words draft can appear in the local preview and is excluded from production.
 
 ## Preview and release
 

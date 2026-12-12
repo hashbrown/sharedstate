@@ -20,6 +20,7 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    featured: z.boolean().default(false),
     section: reference('sections'),
     series: reference('series').optional(),
     part: z.number().int().positive().optional(),
@@ -84,7 +85,10 @@ const series = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-  schema: entry.extend({ repository: z.url().optional() }),
+  schema: entry.extend({
+    featured: z.boolean().default(false),
+    repository: z.url().optional(),
+  }),
 });
 
 const quoteLists = defineCollection({

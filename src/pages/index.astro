@@ -8,28 +8,33 @@ import { streams } from '../data/signal';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getPosts, postLabel, postUrl } from '../lib/writing';
 
-const posts = await getPosts();
-const featured = posts.find((post) => post.data.section.id === 'featured');
+const [posts, projects] = await Promise.all([getPosts(), getCollection('projects')]);
+const featuredEntries = [...posts, ...projects].filter(({ data }) => data.featured);
+if (featuredEntries.length > 1) {
+  const titles = featuredEntries.map(({ data }) => data.title).join(', ');
+  throw new Error(`The homepage can feature one entry. Remove featured: true from all but one of these entries: ${titles}.`);
+}
+const [featured] = featuredEntries;
+const showHeroChart = featured?.collection === 'writing' && featured.id === 'the-tools-we-keep';
 
 const writing = await Promise.all(posts
-  .filter(({ id }) => id !== featured?.id)
   .slice(0, 3)
   .map(async (post) => ({ id: post.id, data: { ...post.data, label: await postLabel(post) } })));
-const projects = (await getCollection('projects'))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 2);
+const lab = projects.sort((a, b) => a.data.order - b.data.order).slice(0, 2);
 ---
 
 <SiteLayout>
   {featured && (
-    <section class="hero" aria-labelledby="feature">
+    <section class:list={['hero', { 'hero-text-only': !showHeroChart }]} aria-labelledby="feature">
       <div class="hero-copy">
-        <p class="eyebrow">Featured · Words In Order</p>
+        <p class="eyebrow">Featured · {featured.collection === 'writing' ? 'Words In Order' : 'The Lab'}</p>
         <h1 id="feature">{featured.data.title}</h1>
         <p class="summary">{featured.data.summary}</p>
-        <a class="hero-link" href={postUrl(featured)}>Read the article</a>
+        {featured.collection === 'writing'
+          ? <a class="hero-link" href={postUrl(featured)}>Read the article</a>
+          : <a class="hero-link" href={`/software/${featured.id}/`}>View the project</a>}
       </div>
-      <HeroChart />
+      {showHeroChart && <HeroChart />}
     </section>
   )}
 
@@ -62,7 +67,7 @@ const projects = (await getCollection('projects'))
         <h2 id="lab-title" class="home-section-title"><SectionIcon section="software" />The Lab</h2>
         <a href="/software/">All experiments</a>
       </div>
-      {projects.map(({ id, data }) => (
+      {lab.map(({ id, data }) => (
         <Entry title={data.title} label={data.label} summary={data.summary} href={'/software/' + id + '/'} project />
       ))}
     </section>
