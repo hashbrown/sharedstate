@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Entry from '../components/Entry.astro';
 import HeroChart from '../components/HeroChart.astro';
 import QuoteShuffle from '../components/QuoteShuffle.astro';
@@ -8,10 +8,11 @@ import { streams } from '../data/signal';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getPosts, postLabel, postUrl } from '../lib/writing';
 
-const featured = await getEntry('writing', 'the-tools-we-keep');
-if (!featured) throw new Error('The featured article is missing.');
+const posts = await getPosts();
+const featured = posts.find((post) => post.data.section.id === 'featured');
 
-const writing = await Promise.all((await getPosts(({ id }) => id !== featured.id))
+const writing = await Promise.all(posts
+  .filter(({ id }) => id !== featured?.id)
   .slice(0, 3)
   .map(async (post) => ({ id: post.id, data: { ...post.data, label: await postLabel(post) } })));
 const projects = (await getCollection('projects'))
@@ -20,15 +21,17 @@ const projects = (await getCollection('projects'))
 ---
 
 <SiteLayout>
-  <section class="hero" aria-labelledby="feature">
-    <div class="hero-copy">
-      <p class="eyebrow">Featured · Words In Order</p>
-      <h1 id="feature">{featured.data.title}</h1>
-      <p class="summary">{featured.data.summary}</p>
-      <a class="hero-link" href={postUrl(featured)}>Read the article</a>
-    </div>
-    <HeroChart />
-  </section>
+  {featured && (
+    <section class="hero" aria-labelledby="feature">
+      <div class="hero-copy">
+        <p class="eyebrow">Featured · Words In Order</p>
+        <h1 id="feature">{featured.data.title}</h1>
+        <p class="summary">{featured.data.summary}</p>
+        <a class="hero-link" href={postUrl(featured)}>Read the article</a>
+      </div>
+      <HeroChart />
+    </section>
+  )}
 
   <div class="content">
     <section aria-labelledby="writing-title">

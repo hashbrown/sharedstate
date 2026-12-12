@@ -1,7 +1,7 @@
 ---
 title: The tools we keep
 summary: What makes a tool stay in your workflow after the novelty wears off? A question for anyone building with personal AI.
-section: posts
+section: featured
 published: 2026-11-22
 ---
 

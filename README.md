@@ -21,6 +21,10 @@ Open the URL printed in the terminal, usually `http://localhost:4321`.
 
 To check the built site, stop the dev server and run `vp run build` followed by `vp run preview`. Posts marked `draft: true` appear only in `vp run dev`.
 
+### Change the featured post
+
+Set `section: featured` in a standalone article’s front matter. The homepage shows the most recently updated visible article in Featured, and `/words/featured/` lists the full section. To feature one specific article, move the previous one back to its usual section, such as `posts`. Preview the homepage with `vp run dev`.
+
 ## Preview and release
 
 A push to `main` builds a candidate at the [dev site](https://dev-sharedstate.hashbrown1.workers.dev/). The [public site](https://sharedstate.alloneof.me/) currently serves the launch placeholder. Releasing to the public site requires manually promoting the tested version in Cloudflare.

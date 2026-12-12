@@ -1,5 +1,9 @@
 # Sections of Words In Order. Every post names one of these by id in its `section` field.
 # The id is the URL (/words/<id>/). Change `title` freely; changing an id means updating posts.
+- id: featured
+  title: Featured
+  description: Selected articles from Words In Order.
+  order: 0
 - id: posts
   title: Posts
   description: Standalone writing.
