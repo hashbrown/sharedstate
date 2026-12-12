@@ -1,7 +1,7 @@
 export const githubAccount = 'hashbrown';
 const projectRepositories = [
   'hashbrown/raindrop-rss',
-  'hashbrown/alloneofme_site',
+  'hashbrown/sharedstate',
   'hashbrown/persist-mn',
 ];
 export const activityDays = 10;

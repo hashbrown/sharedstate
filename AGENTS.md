@@ -26,4 +26,6 @@ Read the [Vite+ reference](https://viteplus.dev/llms-full.txt) for CLI behavior,
 
 ## Hosting
 
-The planned production host is Cloudflare Workers Static Assets, with builds triggered from GitHub. Cloudflare will run `npm run build` and serve `dist/`. Deployment configuration is still pending. See the [Cloudflare Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/) when setting up hosting.
+Shared State uses Cloudflare Workers Static Assets at `sharedstate.alloneof.me`. Configure Workers Builds to run `npm run build` on pushes to GitHub `main` and upload the result with `npx wrangler versions upload --preview-alias dev`. The Astro Cloudflare adapter generates the deploy configuration and places the public files in `dist/client/`.
+
+Review the candidate at its Cloudflare Version URL, then promote the tested version to 100% of traffic from the Worker's Deployments tab. The public hostname keeps serving the active deployment until a version is promoted. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/).

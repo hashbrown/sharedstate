@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sharedstate",
+  "compatibility_date": "2026-11-17",
+  "workers_dev": false,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "sharedstate.alloneof.me", "custom_domain": true }
+  ]
+}
