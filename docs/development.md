@@ -53,5 +53,6 @@ In the `sharedstate` Worker’s **Settings → Build**, connect `hashbrown/share
 | Root directory | Repository root |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler versions upload --preview-alias dev` |
+| Enable Preview builds | Off |
 
-With those settings, pushes to `main` upload candidates. To release, open **Workers & Pages → sharedstate → Deployments**. Select the version ID you tested and deploy it to 100% of traffic. Check [sharedstate.alloneof.me](https://sharedstate.alloneof.me) afterward. To restore an earlier release, select its deployment in the same tab and roll back to it. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) · [Versions and deployments](https://developers.cloudflare.com/workers/versions-and-deployments/)
+Pushes to `main` upload candidates. To track a build, open **Workers & Pages → sharedstate → Deployments → View build history**. To release, return to **Deployments**, select the version ID you tested, and deploy it to 100% of traffic. Check [sharedstate.alloneof.me](https://sharedstate.alloneof.me) afterward. To restore an earlier release, select its deployment and roll back to it. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) · [Versions and deployments](https://developers.cloudflare.com/workers/versions-and-deployments/)
