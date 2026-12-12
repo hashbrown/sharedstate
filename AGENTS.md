@@ -1,6 +1,6 @@
-# alloneof.me
+# Shared State
 
-Personal site built with Astro, TypeScript, and CSS. Astro renders the site to static HTML at build time. Site content lives in source files, with GitHub planned as the publishing workflow.
+Personal site built with Astro, TypeScript, and CSS. Astro builds the page HTML ahead of time. The Signals feed and The Lab’s GitHub activity use `server:defer` and render on demand in the Worker.
 
 ## Local development
 
@@ -22,10 +22,12 @@ Read the [Vite+ reference](https://viteplus.dev/llms-full.txt) for CLI behavior,
 - `src/pages/` owns routes. The shared header and navigation live in `src/layouts/SiteLayout.astro`, with site-wide styles in `src/styles/site.css`.
 - `src/content/writing/` holds Words In Order posts (any subfolder; URL is `/words/<file-name>/`). Sections and series are defined in `src/data/sections.yaml` and `src/data/series.yaml`; helpers for sorting, labels, and versions are in `src/lib/writing.ts`. See `docs/writing.md` for the front matter.
 - `src/content/projects/` holds Lab entries. All frontmatter schemas live in `src/content.config.ts`.
-- `src/data/signal.ts` holds the curated Signal streams and links.
+- `src/data/signal.ts` holds the curated Signals streams and feed URLs.
 
 ## Hosting
 
-Shared State uses Cloudflare Workers Static Assets at `sharedstate.alloneof.me`. Configure Workers Builds to run `npm run build` on pushes to GitHub `main` and upload the result with `npx wrangler versions upload --preview-alias dev`. The Astro Cloudflare adapter generates the deploy configuration and places the public files in `dist/client/`.
+Cloudflare Workers Builds is connected to `hashbrown/sharedstate`. A push to `main` runs `npm run build` and uploads a candidate with `npx wrangler versions upload --preview-alias dev`. The Astro Cloudflare adapter writes the public files to `dist/client/` and the generated Worker deployment config to `dist/server/`.
 
-Review the candidate at its Cloudflare Version URL, then promote the tested version to 100% of traffic from the Worker's Deployments tab. The public hostname keeps serving the active deployment until a version is promoted. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/).
+Review the candidate at the [dev URL](https://dev-sharedstate.hashbrown1.workers.dev/). For a production release, manually promote the tested version from the `sharedstate` Worker’s **Deployments** tab. The [public hostname](https://sharedstate.alloneof.me/) serves the active deployment. See the [developer guide](docs/development.md) for build logs, manual uploads, and rollback.
+
+Public article images and the homepage Signals sprite are served directly from the `sharedstate` R2 bucket at `media.alloneof.me`. See the [writing guide](docs/writing.md#images) for image keys and links.

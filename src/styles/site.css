@@ -74,7 +74,7 @@ html { scroll-padding-top:77px }
 .entry .meta { color:var(--muted); font:.75rem/1.4 var(--mono); margin-bottom:.18rem }
 .feed-row { display:grid; grid-template-columns:88px minmax(0,1fr); gap:.8rem; align-items:center }
 .thumb { width:88px; aspect-ratio:4/3; overflow:hidden; border-radius:5px; background-color:var(--accent-tint); position:relative }
-.thumb { background-image:url('/images/signal-thumbnails.jpg'); background-size:200% auto; background-repeat:no-repeat }
+.thumb { background-image:url('https://media.alloneof.me/site/signal-thumbnails-v1.jpg'); background-size:200% auto; background-repeat:no-repeat }
 .thumb.left { background-position:left center }
 .thumb.right { background-position:right center }
 .entry-kind { display:flex; align-items:center; gap:.42rem; color:var(--accent) }

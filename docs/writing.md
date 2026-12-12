@@ -22,7 +22,7 @@ created: 2026-12-01
 updated: 2026-12-06
 version: '0.4'
 cover:                     # optional; displayed in the post header and listings
-  src: /images/eli5/first-principles.jpg
+  src: https://media.alloneof.me/writing/first-principles/cover-v1.webp
   alt: Building blocks stacked in a pyramid.
 ---
 ```
@@ -39,10 +39,9 @@ cover:                     # optional; displayed in the post header and listings
 
 ## Images
 
-Host images in the Cloudflare bucket and link them with normal Markdown image syntax and the full URL.
-Astro serves them as they are. Always write alt text.
-Until the bucket is set up, images can go in `public/images/` and be linked as `/images/...`
-(the Mental Models 2x2 is at `public/images/eli5/mental-models-2x2.svg` for now).
+Upload web-sized article images to **Cloudflare → R2 → sharedstate**. Use an object key like `writing/first-principles/cover-v1.webp`, then use the full `https://media.alloneof.me/` URL in Markdown or `cover.src`. Open that URL to verify the image before publishing the article, and always write alt text.
+
+Cloudflare serves files directly from the bucket, so upload only assets ready for public viewing. When you revise an image, upload it under a new versioned key and update the link. Keep the old object available for earlier releases. Small source diagrams can live in the repo, such as the [Mental Models 2×2](../public/images/eli5/mental-models-2x2.svg).
 
 ## Pages
 
