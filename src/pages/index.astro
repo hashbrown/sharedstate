@@ -20,9 +20,13 @@ const featuredCover = featuredPost?.data.cover;
 const showHeroChart = !featuredCover && featuredPost?.id === 'the-tools-we-keep';
 
 const writing = await Promise.all(posts
+  .filter(({ data }) => !data.featured)
   .slice(0, 3)
   .map(async (post) => ({ post, label: await postLabel(post) })));
-const lab = projects.sort((a, b) => a.data.order - b.data.order).slice(0, 2);
+const lab = projects
+  .filter(({ data }) => !data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
 ---
 
 <SiteLayout>

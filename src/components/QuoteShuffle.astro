@@ -25,21 +25,24 @@ const [firstQuote] = quotes;
   const button = section?.querySelector('button');
   const quote = section?.querySelector('blockquote');
   const caption = section?.querySelector('figcaption');
-  const author = caption?.querySelector('.quote-author');
+  const authorElement = caption?.querySelector('.quote-author');
 
-  if (section?.dataset.quotes && button && quote && caption && author) {
+  if (section?.dataset.quotes && button && quote && caption && authorElement) {
     const quotes: Quote[] = JSON.parse(section.dataset.quotes);
-    let current = 0;
+    let current = Math.floor(Math.random() * quotes.length);
 
+    const renderQuote = ({ text, author }: Quote) => {
+      quote.textContent = text;
+      authorElement.textContent = author ?? '';
+      caption.hidden = !author;
+    };
+
+    renderQuote(quotes[current]);
     button.hidden = quotes.length < 2;
     button.addEventListener('click', () => {
       const offset = 1 + Math.floor(Math.random() * (quotes.length - 1));
       current = (current + offset) % quotes.length;
-      const next = quotes[current];
-
-      quote.textContent = next.text;
-      author.textContent = next.author ?? '';
-      caption.hidden = !next.author;
+      renderQuote(quotes[current]);
     });
   }
 </script>

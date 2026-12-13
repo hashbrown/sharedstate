@@ -47,5 +47,5 @@ Cloudflare serves files directly from the bucket, so upload only assets ready fo
 
 - `/words/` is every post, newest update first.
 - `/words/<section>/` lists a section's series and posts.
-- `/words/<section>/<series>/` lists articles by latest activity and links to category pages when defined.
+- `/words/<section>/<series>/` lists the series intro first, followed by articles in order of latest activity, and links to category pages when defined.
 - Post pages show the status, version, and applicable dates below the title and optional cover.

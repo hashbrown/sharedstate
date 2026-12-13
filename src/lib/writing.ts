@@ -43,9 +43,11 @@ export function updatedDate(post: Post) {
 export const categoryOf = (post: Post, series?: Series) =>
   series?.data.categories.find((c) => c.id === post.data.category);
 
-/** Series are listed by latest activity, just like other posts. */
-export const seriesPosts = (seriesId: string, category?: string) =>
-  getPosts((post) => post.data.series?.id === seriesId && (!category || post.data.category === category));
+/** The series intro comes first, followed by posts in order of latest activity. */
+export async function seriesPosts(seriesId: string, category?: string) {
+  const posts = await getPosts((post) => post.data.series?.id === seriesId && (!category || post.data.category === category));
+  return posts.sort((a, b) => Number(b.data.intro) - Number(a.data.intro));
+}
 
 /** Visible posts, most recently updated first. Private drafts show only in `astro dev`. */
 export async function getPosts(filter: (post: Post) => boolean = () => true) {
@@ -115,6 +117,5 @@ export async function postLabel(post: Post) {
   const s = post.data.series && series.find((x) => x.id === post.data.series!.id);
   if (s) parts.push(s.data.title);
   parts.push(categoryOf(post, s || undefined)?.title);
-  if (postStatus(post) !== 'shipped') parts.push(statusLabels[postStatus(post)]);
   return parts.filter(Boolean).join(' · ');
 }

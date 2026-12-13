@@ -17,7 +17,7 @@ const dates = [
 ];
 ---
 <dl class="writing-post-details" aria-label="Post details">
-  <div><dt class="writing-post-status-label">Status</dt><dd><span class="writing-post-status" data-status={status}>{status}</span></dd></div>
+  <div><dt>Status:</dt><dd><span class="writing-post-status" data-status={status}>{status}</span></dd></div>
   {dates.map(({ label, date }) => date && (
     <div><dt>{label}</dt><dd><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></dd></div>
   ))}
