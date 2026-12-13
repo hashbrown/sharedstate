@@ -1,0 +1,127 @@
+src/content/writing/understanding-the-bitter-lesson.md
+  s_656ff115356be7::t_5961d1854fa238 1,4,8,11
+  h_00eb66f3b967dd 2-3,5-7,12-101
+  s_656ff115356be7::t_ae6d49612e98f3 9-10,102-109
+src/content.config.ts
+  s_656ff115356be7::t_75c2d6bd7adadc 12-14,16
+  h_00eb66f3b967dd 37
+  s_656ff115356be7::t_02458285a77a0a 15,36,80
+src/layouts/SiteLayout.astro
+  s_e7b05bfde89f7b::t_5e11815380838b 72
+src/styles/writing.css
+  s_656ff115356be7::t_2adf03f5a0a877 85
+  s_656ff115356be7::t_75c2d6bd7adadc 43-48,50-54,180
+  s_656ff115356be7::t_c25a74b0f50040 182-183
+  h_00eb66f3b967dd 159
+  s_656ff115356be7::t_9864dc45f9628a 109-112
+  s_656ff115356be7::t_18824949661aa7 49,138,181
+  s_656ff115356be7::t_83932b0e3ed2a9 165-174
+  s_656ff115356be7::t_02458285a77a0a 164
+src/components/writing/SeriesPage.astro
+  s_656ff115356be7::t_75c2d6bd7adadc 20,25
+src/lib/writing.ts
+  h_00eb66f3b967dd 15
+README.md
+  s_656ff115356be7::t_4efc685fd1fc7d 18,20
+src/layouts/InteriorLayout.astro
+  s_656ff115356be7::t_aeeb922cf56a15 16,28-30
+  s_656ff115356be7::t_32731cba90b289 12,15,22,32
+src/content/quotes.md
+  h_00eb66f3b967dd 3-4,6
+  s_656ff115356be7::t_4efc685fd1fc7d 5
+src/content/writing/eli5/mental-models/series-intro-mental-models.md
+  s_656ff115356be7::t_2cd28e395d8c9c 12,29
+  s_656ff115356be7::t_2adf03f5a0a877 11,13
+  s_656ff115356be7::t_02458285a77a0a 39-46
+  s_656ff115356be7::t_cdff08d26790ed 9-10
+  s_5119481c6382e1::t_2e8ddbf01599c0 2-3,20,31-32,34
+src/data/sections.yaml
+  h_00eb66f3b967dd 9
+src/styles/site.css
+  s_656ff115356be7::t_0cc8248583c786 151
+  s_656ff115356be7::t_b7078ccaafb3f5 60-61,80,82-83,107
+  s_656ff115356be7::t_f461004a401f24 152-156
+  s_656ff115356be7::t_aeeb922cf56a15 143
+  s_656ff115356be7::t_18824949661aa7 106
+src/components/writing/PostDetails.astro
+  h_00eb66f3b967dd 24
+src/data/series.yaml
+  s_656ff115356be7::t_75c2d6bd7adadc 9-11
+docs/writing.md
+  h_00eb66f3b967dd 20
+  s_656ff115356be7::t_2cd28e395d8c9c 42,44
+src/components/writing/Header.astro
+  s_656ff115356be7::t_75c2d6bd7adadc 8,12,19,25
+src/components/writing/PostFrame.astro
+  s_656ff115356be7::t_02458285a77a0a 15
+src/content/writing/drowning-in-diffs.md
+  s_656ff115356be7::t_02458285a77a0a 148-155
+  s_656ff115356be7::t_b122c730aa4c6e 10-12
+  h_00eb66f3b967dd 1-9,13-147
+src/pages/index.astro
+  s_656ff115356be7::t_b7078ccaafb3f5 18-20,24,30,39-43,54-55
+src/content/writing/room-to-change-your-mind.md
+  h_00eb66f3b967dd 3-4
+src/dev/Design.astro
+  h_00eb66f3b967dd 173
+  s_656ff115356be7::t_02458285a77a0a 102
+src/pages/words/[slug].astro
+  s_656ff115356be7::t_07c870bc70f25f 32-33,35-36
+  s_656ff115356be7::t_d78515b0c02ef5 34,37,73
+  s_656ff115356be7::t_02458285a77a0a 63
+  s_656ff115356be7::t_9864dc45f9628a 70-72,74-75
+src/pages/about.astro
+  h_00eb66f3b967dd 12,15,18-22,24,28-29
+  s_656ff115356be7::t_f461004a401f24 3-9
+  s_656ff115356be7::t_e0325264d15d12 13,16,33-38
+  s_656ff115356be7::t_aba6477c39ea69 14
+  s_b4d58a279453d7::t_6124aa8d086584 23,27
+  s_656ff115356be7::t_4efc685fd1fc7d 25
+src/components/Entry.astro
+  s_656ff115356be7::t_b7078ccaafb3f5 8,19,25-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "665111c2fab3412c17b11883e8235afdc612278d",
+  "prompts": {},
+  "humans": {
+    "h_00eb66f3b967dd": {
+      "author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_5119481c6382e1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26d2a-b0da-7ad0-a4a3-807ac6aa4ef7",
+        "model": "unknown"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    },
+    "s_656ff115356be7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26c3d-6d9e-70e1-b0cd-d0ec3037ea0e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    },
+    "s_b4d58a279453d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6893dbd9-c71f-4adb-b2fb-2be89fea6e87",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    },
+    "s_e7b05bfde89f7b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26b20-87ac-7eb0-8b29-6b1945830ae5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
