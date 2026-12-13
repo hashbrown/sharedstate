@@ -1,0 +1,34 @@
+src/content/writing/eli5/mental-models/confirmation-bias.md
+  s_a3c07bb4367ed4::t_6420762a638ad7 12
+  s_a3c07bb4367ed4::t_a4b338cfad4eef 1-11,13-36
+src/content/writing/eli5/mental-models/inversion.md
+  s_a3c07bb4367ed4::t_6420762a638ad7 12
+  h_00eb66f3b967dd 1-11,13-36
+src/content/writing/eli5/mental-models/entropy.md
+  s_a3c07bb4367ed4::t_6420762a638ad7 12
+  s_a3c07bb4367ed4::t_f0774283ed1a73 1-11,13-34
+src/content/writing/eli5/mental-models/parkinsons-law.md
+  s_a3c07bb4367ed4::t_6420762a638ad7 12
+  s_a3c07bb4367ed4::t_0ab6b20863bc95 1-11,13-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c3ec0a7d2ff19a4babfa264a8bbad53b81ce290",
+  "prompts": {},
+  "humans": {
+    "h_00eb66f3b967dd": {
+      "author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_a3c07bb4367ed4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "33d5be3e-f97e-4154-92c4-ee733850b252",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
