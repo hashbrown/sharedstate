@@ -1,0 +1,15 @@
+src/content/writing/drowning-in-diffs.md
+  h_00eb66f3b967dd 22,51,63
+  h_00eb66f3b967dd 24,30,34,47,61,67,101,103,119,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae67aceb183f14535899cfdc2094e4c59a88443c",
+  "prompts": {},
+  "humans": {
+    "h_00eb66f3b967dd": {
+      "author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
