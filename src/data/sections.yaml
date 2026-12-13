@@ -6,7 +6,7 @@
   order: 1
 - id: eli5
   title: ELI5
-  description: Explain it like I'm 5. Short explainers, grouped into series.
+  description: "Explain it like I'm 5: big ideas, delivered in easy pieces."
   order: 2
 - id: notes
   title: Notes

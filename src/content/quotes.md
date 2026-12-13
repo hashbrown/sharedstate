@@ -1,6 +1,10 @@
 ---
 quotes:
   - text: |-
+      One’s mind, once stretched by a new idea, never regains its original dimensions
+    author: "Oliver Wendell Holmes, Sr."
+
+  - text: |-
       There are no facts. Only likelihoods and unlikelihoods. Outside of math & logic, nothing can be proven true; only proven false.
 
       Once you get this, you will see the world differently. You will start thinking in probabilities and bets instead of truths and facts.
@@ -13,10 +17,6 @@ quotes:
   - text: |-
       A person’s success in life is determined by having a high minimum, not a high maximum.
     author: "Donald Knuth"
-
-  - text: |-
-      One’s mind, once stretched by a new idea, never regains its original dimensions
-    author: "Oliver Wendell Holmes, Sr."
 
   - text: |-
       A year from now you will wish you had started today.

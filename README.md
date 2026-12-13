@@ -15,9 +15,9 @@ Open the URL printed in the terminal, usually `http://localhost:4321`.
 
 ### Preview an article
 
-1. Create or edit a Markdown file under [`src/content/writing/`](src/content/writing/). Open `/words/<file-name>/`, using the filename without `.md`. For an existing example with an inline image, open `/words/a-mental-model-for-mental-models/`.
+1. Create or edit a Markdown file under [`src/content/writing/`](src/content/writing/). Open `/words/<file-name>/`, using the filename without `.md`. For an existing example with an inline image, open `/words/series-intro-mental-models/`.
 2. Add a cover using `cover.src` and `cover.alt` in the front matter. Add inline images with `![Alt text](image-url)`. Use the full `https://media.alloneof.me/…` URL for images already uploaded to R2. To try an image before uploading, put it in `public/preview-images/` and use `/preview-images/your-image.webp`. Keep the temporary files out of Git and replace their URLs with the R2 URLs before publishing.
-3. Save the Markdown and check the cover crop, inline images, and spacing at desktop and mobile widths. Set `draft: true` to keep an in-progress article visible only in the local dev server. See the [writing guide](docs/writing.md) for a front-matter example.
+3. Save the Markdown and check the cover crop, inline images, and spacing at desktop and mobile widths. Set `draft: true` to keep an unfinished article visible only in the local dev server. See the [writing guide](docs/writing.md) for a front-matter example.
 
 To check the built site, stop the dev server and run `vp run build` followed by `vp run preview`. Posts marked `draft: true` appear only in `vp run dev`.
 

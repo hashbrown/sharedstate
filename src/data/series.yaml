@@ -6,6 +6,9 @@
   section: eli5
   description: Simple explanations of the thinking tools behind better decisions.
   status: ongoing
+  cover:
+    src: /images/eli5/mental-models-2x2.svg
+    alt: Thinking Tools and Mind Traps live in your head. Rules of Thumb and How the World Works describe patterns in the world. You use Thinking Tools and Rules of Thumb on purpose, while Mind Traps and How the World Works happen anyway.
   categories:
     - id: thinking-tools
       title: Thinking Tools

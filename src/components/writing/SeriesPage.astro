@@ -17,12 +17,12 @@ const breadcrumbs = [
   { title: 'Words In Order', href: '/words/' },
   { title: section.data.title, href: sectionUrl(section.id) },
 ];
-const { title, description, categories } = series.data;
+const { title, description, cover, categories } = series.data;
 ---
 
 <SiteLayout title={title} description={description}>
   <div class="writing-page writing-series">
-    <Header title={title} description={description} breadcrumbs={breadcrumbs} />
+    <Header title={title} description={description} cover={activeCategory ? undefined : cover} breadcrumbs={breadcrumbs} />
     {categories.length > 0 && (
       <nav class="writing-subnav" aria-label="Series categories">
         <a href={seriesUrl(series)} aria-current={activeCategory ? undefined : 'page'}>All</a>

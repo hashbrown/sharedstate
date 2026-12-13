@@ -1,7 +1,7 @@
 ---
 title: Give teams room to change their minds
-summary: A small change to the way teams write down decisions.
-section: posts
+summary: Context, ADRs.
+section: notes
 published: 2026-11-20
 ---
 

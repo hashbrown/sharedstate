@@ -9,6 +9,11 @@ const entry = z.object({
   order: z.number().int(),
 });
 
+const cover = z.object({
+  src: z.string().refine((src) => /^\/(?!\/)|^https:\/\//.test(src), 'Use a local path or HTTPS URL'),
+  alt: z.string(),
+}).optional();
+
 // Words In Order: one collection for every post. Files may sit in any subfolder;
 // the URL comes from the file name only (/words/<file-name>/), so file names must be unique.
 const writing = defineCollection({
@@ -28,11 +33,8 @@ const writing = defineCollection({
     intro: z.boolean().default(false),
     // One of the series' category ids (see src/data/series.yaml). Required when the series defines categories.
     category: z.string().optional(),
-    cover: z.object({
-      src: z.string().refine((src) => /^\/(?!\/)|^https:\/\//.test(src), 'Use a local path or HTTPS URL'),
-      alt: z.string(),
-    }).optional(),
-    status: z.enum(['authoring', 'in-progress', 'testing', 'shipped']).optional(),
+    cover,
+    status: z.enum(['authoring', 'building', 'testing', 'shipped']).optional(),
     published: z.coerce.date().optional(),
     created: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
@@ -75,6 +77,7 @@ const series = defineCollection({
     description: z.string(),
     section: reference('sections'),
     status: z.enum(['ongoing', 'complete']).default('ongoing'),
+    cover,
     categories: z.array(z.object({
       id: z.string(),
       title: z.string(),

@@ -10,10 +10,9 @@ interface Props {
   breadcrumbs: NonNullable<ComponentProps<typeof Header>['breadcrumbs']>;
   cover?: { src: string; alt: string };
   details: ComponentProps<typeof PostDetails>;
-  series?: { title: string; href: string };
 }
 
-const { title, description, breadcrumbs, cover, details, series } = Astro.props;
+const { title, description, breadcrumbs, cover, details } = Astro.props;
 ---
 
 <div class="writing-page writing-post">
@@ -24,10 +23,5 @@ const { title, description, breadcrumbs, cover, details, series } = Astro.props;
   <PostDetails {...details} />
   <article class="prose writing-post-body">
     <slot />
-    {series && (
-      <nav class="series-nav" aria-label="Series navigation">
-        <a class="series-nav-home" href={series.href}>More in {series.title}</a>
-      </nav>
-    )}
   </article>
 </div>

@@ -15,17 +15,19 @@ if (featuredEntries.length > 1) {
   throw new Error(`The homepage can feature one entry. Remove featured: true from all but one of these entries: ${titles}.`);
 }
 const [featured] = featuredEntries;
-const showHeroChart = featured?.collection === 'writing' && featured.id === 'the-tools-we-keep';
+const featuredPost = featured?.collection === 'writing' ? featured : undefined;
+const featuredCover = featuredPost?.data.cover;
+const showHeroChart = !featuredCover && featuredPost?.id === 'the-tools-we-keep';
 
 const writing = await Promise.all(posts
   .slice(0, 3)
-  .map(async (post) => ({ id: post.id, data: { ...post.data, label: await postLabel(post) } })));
+  .map(async (post) => ({ post, label: await postLabel(post) })));
 const lab = projects.sort((a, b) => a.data.order - b.data.order).slice(0, 2);
 ---
 
 <SiteLayout>
   {featured && (
-    <section class:list={['hero', { 'hero-text-only': !showHeroChart }]} aria-labelledby="feature">
+    <section class:list={['hero', { 'hero-text-only': !featuredCover && !showHeroChart }]} aria-labelledby="feature">
       <div class="hero-copy">
         <p class="eyebrow">Featured · {featured.collection === 'writing' ? 'Words In Order' : 'The Lab'}</p>
         <h1 id="feature">{featured.data.title}</h1>
@@ -34,6 +36,11 @@ const lab = projects.sort((a, b) => a.data.order - b.data.order).slice(0, 2);
           ? <a class="hero-link" href={postUrl(featured)}>Read the article</a>
           : <a class="hero-link" href={`/software/${featured.id}/`}>View the project</a>}
       </div>
+      {featuredCover && (
+        <div class="hero-cover">
+          <img src={featuredCover.src} alt={featuredCover.alt} fetchpriority="high" />
+        </div>
+      )}
       {showHeroChart && <HeroChart />}
     </section>
   )}
@@ -44,8 +51,8 @@ const lab = projects.sort((a, b) => a.data.order - b.data.order).slice(0, 2);
         <h2 id="writing-title" class="home-section-title"><SectionIcon section="words" />Words In Order</h2>
         <a href="/words/">All writing</a>
       </div>
-      {writing.map(({ id, data }) => (
-        <Entry title={data.title} label={data.label} href={'/words/' + id + '/'} />
+      {writing.map(({ post, label }) => (
+        <Entry title={post.data.title} label={label} href={postUrl(post)} thumbnailSrc={post.data.cover?.src} />
       ))}
     </section>
     <section aria-labelledby="signal-title">

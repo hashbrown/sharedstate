@@ -29,6 +29,12 @@ export async function getStaticPaths() {
 type Props = { kind: 'section'; section: Section } | { kind: 'post'; post: Post };
 const props = Astro.props;
 const words = { title: 'Words In Order', href: '/words/' };
+// Illustrated from Caltech's 1986 yearbook photo, public domain in the United States.
+// https://commons.wikimedia.org/wiki/File:Richard_Feynman_1988.png
+const eli5Cover = {
+  src: '/images/eli5/richard-feynman-navy-parchment.jpg',
+  alt: 'Illustrated portrait of Richard Feynman in navy and parchment.',
+};
 
 let sectionView;
 let postView;
@@ -54,14 +60,19 @@ if (props.kind === 'section') {
   const breadcrumbs = [words, { title: section.data.title, href: sectionUrl(section.id) }];
   if (series) breadcrumbs.push({ title: series.data.title, href: seriesUrl(series) });
   const status = postStatus(post);
-  postView = { post, Content, series, breadcrumbs, status };
+  postView = { post, Content, breadcrumbs, status };
 }
 ---
 
 {sectionView && (
   <SiteLayout title={sectionView.section.data.title} description={sectionView.section.data.description}>
     <div class="writing-page writing-section">
-      <Header title={sectionView.section.data.title} description={sectionView.section.data.description} breadcrumbs={[words]} />
+      <Header
+        title={sectionView.section.data.title}
+        description={sectionView.section.data.description}
+        cover={sectionView.section.id === 'eli5' ? eli5Cover : undefined}
+        breadcrumbs={[words]}
+      />
       {sectionView.seriesRows.length > 0 && (
         <section class="writing-collections" aria-labelledby="writing-collections-heading">
           <h2 id="writing-collections-heading">Series</h2>
@@ -100,7 +111,6 @@ if (props.kind === 'section') {
         updated: postView.status !== 'shipped' || isUpdated(postView.post) ? updatedDate(postView.post) : undefined,
         version: version(postView.post),
       }}
-      series={postView.series && { title: postView.series.data.title, href: seriesUrl(postView.series) }}
     >
       <postView.Content />
     </PostFrame>

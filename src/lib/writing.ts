@@ -12,7 +12,7 @@ export const categoryUrl = (series: Series, category: string) => `${seriesUrl(se
 export const postStatus = (post: Post) => post.data.status ?? (post.data.draft ? 'authoring' : 'shipped');
 export const statusLabels = {
   authoring: 'Authoring',
-  'in-progress': 'In Progress',
+  building: 'Building',
   testing: 'Testing',
   shipped: 'Shipped',
 } as const;

@@ -9,22 +9,27 @@ interface Props {
   parent?: { title: string; href: string };
   label?: string;
   sectionIcon?: ComponentProps<typeof SectionIcon>['section'];
+  cover?: { src: string; alt: string; width: number; height: number };
 }
 
-const { title, description, label, parent, sectionIcon } = Astro.props;
+const { title, description, label, parent, sectionIcon, cover } = Astro.props;
+const hasIntro = Astro.slots.has('intro');
 const hasSidebar = Astro.slots.has('sidebar');
 ---
 
 <SiteLayout title={title} description={description} showTitleInNav={!!parent}>
   <div class:list={['interior', { 'interior-with-sidebar': hasSidebar }]}>
-    <header class:list={['page-heading', { 'page-heading-with-icon': sectionIcon }]}>
+    <header class:list={['page-heading', { 'page-heading-with-icon': sectionIcon, 'page-heading-with-cover': cover }]}>
       {sectionIcon && <SectionIcon section={sectionIcon} />}
       <div>
         {parent && <a class="eyebrow parent-link" href={parent.href}>{parent.title}</a>}
         {label && <p class="eyebrow">{label}</p>}
         <h1>{title}</h1>
-        {description && <p class="page-summary">{description}</p>}
+        {hasIntro ? (
+          <div class="page-summary prose"><slot name="intro" /></div>
+        ) : description && <p class="page-summary">{description}</p>}
       </div>
+      {cover && <img class="page-heading-cover" {...cover} decoding="async" />}
     </header>
     <div class:list={{ 'interior-columns': hasSidebar }}>
       <slot />

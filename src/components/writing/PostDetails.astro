@@ -21,5 +21,5 @@ const dates = [
   {dates.map(({ label, date }) => date && (
     <div><dt>{label}</dt><dd><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></dd></div>
   ))}
-  <div><dt>Version</dt><dd>v{version}</dd></div>
+  <div><dt>Version</dt><dd>{version}</dd></div>
 </dl>

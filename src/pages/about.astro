@@ -1,14 +1,38 @@
 ---
 import InteriorLayout from '../layouts/InteriorLayout.astro';
+
+const cover = {
+  src: '/images/brad-armstrong-navy-parchment.jpg',
+  alt: 'Navy-and-parchment illustrated portrait of Brad Armstrong.',
+  width: 900,
+  height: 900,
+};
 ---
 
-<InteriorLayout title="About" description="I’m Brad Armstrong. This is my personal site.">
+<InteriorLayout title="About" description="I’m Brad Armstrong. I build software, lead people who build software, curse at software, and continually marvel at software." {cover}>
+  <div slot="intro" class="about-intro">
+    <p>I’m Brad Armstrong. I build software, lead people who build software, curse at software, and continually marvel at software. My curiosity can be measured in open tabs.</p>
+    <p>So. Many. Tabs.</p>
+  </div>
   <div class="prose">
-    <p>I’m interested in how people build software together and what makes a tool worth keeping. Lately I’ve been exploring what personal AI can do for the small, recurring jobs in my own work.</p>
+    <p>I’m an obsessive collector of knowledge, more politely called a "life-long learner". Weeknights are an explosion of said open tabs, newsletters, and rabbit holes. Weekends are for coffee and finally finishing those 16-minute reads. All the while in a Sisyphean pursuit of Inbox Zero. So when I got my first OpenAI API key back in 2022, the first thing I did was create tools to summarize all the blogs I read and notes I take, with a context window about the size of a sticky note. Now I’m building an AI knowledge discovery platform… to summarize all the blogs I read and notes I take. If you know me, you aren’t surprised. And yes it had to also be an exploration of a serverless event-driven architecture in the cloud, and also support multi-tenancy, because I have problems.</p>
+    <p>When I finally put the laptop down, I go mountain biking and try not to crash. I’m on my third helmet, in three years. I grew up riding BMX, so full send is an old habit.</p>
+    <p>I live in Minneapolis, MN. Mostly always have. I hate the cold. This makes no sense.</p>
+    <p></p>
+    <p></p>
+    <h2>Why “Shared State”?</h2>
+    <p>Years ago I had an engineering blog called Shared State. In software, shared state is something you try hard to avoid: data everyone can read and write, and famously where the bugs live. For a blog, it’s exactly the point. What I’m reading, thinking, and building, out in the open. Bugs included. Always liked that name, so I brought it back.</p>
+
     <ul>
-      <li><a href="/words/">Words In Order</a> is where I write about ideas I’m working through.</li>
-      <li><a href="/signals/">Signal</a> is where I collect things worth reading.</li>
-      <li><a href="/software/">Lab</a> is where I keep track of projects and prototypes.</li>
+      <li><a href="/words/">Words In Order</a> is where I write. Quick notes and ideas to come back to, series on bigger ideas I’ll follow over time (like ELI5, starting with <a href="/words/eli5/">Mental Models</a>), and posts in various states of done. Each one shows its status and version, because things change. I reserve the right to learn and change my mind.</li>
+      <li><a href="/signals/">Signals</a> is one way I share what I collect: RSS feeds of the articles actually worth reading.</li>
+      <li><a href="/software/">The Lab</a> is where I highlight projects, prototypes, experiments, hopes, and dreams.</li>
     </ul>
   </div>
 </InteriorLayout>
+
+<style>
+  .about-intro {
+    font-size: clamp(1.25rem, 1.1rem + .65vw, 1.375rem);
+  }
+</style>

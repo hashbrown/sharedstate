@@ -5,20 +5,22 @@ interface Props {
   title: string;
   description?: string;
   icon?: boolean;
+  cover?: { src: string; alt: string };
   breadcrumbs?: { title: string; href: string }[];
 }
 
-const { title, description, icon, breadcrumbs } = Astro.props;
+const { title, description, icon, cover, breadcrumbs } = Astro.props;
 ---
 {breadcrumbs?.length ? (
   <nav class="writing-breadcrumbs" aria-label="Breadcrumb">
     {breadcrumbs.map((item) => <a href={item.href}>{item.title}</a>)}
   </nav>
 ) : null}
-<header class:list={['writing-heading', { 'writing-masthead': icon }]}>
+<header class:list={['writing-heading', { 'writing-masthead': icon, 'writing-heading-with-cover': cover }]}>
   {icon && <SectionIcon section="words" />}
   <div>
     <h1>{title}</h1>
     {description && <p>{description}</p>}
   </div>
+  {cover && <img class="writing-heading-cover" src={cover.src} alt={cover.alt} decoding="async" />}
 </header>

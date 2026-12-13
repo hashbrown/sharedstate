@@ -99,8 +99,7 @@ const stream = streams[0];
   <PostFrame {title} {description}
     breadcrumbs={[{ title: 'Words In Order', href: '/words/' }, { title: 'ELI5', href: '/words/eli5/' }]}
     cover={{ src: diagram, alt: 'Two-by-two grid for sorting mental models' }}
-    details={{ status: statusLabels.testing, created: date, updated: date, version: '0.4' }}
-    series={{ title: 'Mental Models', href: '/words/eli5/mental-models/' }}>
+    details={{ status: statusLabels.testing, created: date, updated: date, version: '0.4' }}>
     <Content />
   </PostFrame>
 
@@ -171,7 +170,7 @@ const stream = streams[0];
     <h3>Article metadata</h3>
     <div class="specimen-status">
       <PostDetails status={statusLabels.authoring} created={date} version="0.1" />
-      <PostDetails status={statusLabels['in-progress']} created={date} updated={date} version="0.2" />
+      <PostDetails status={statusLabels.building} created={date} updated={date} version="0.2" />
       <PostDetails status={statusLabels.shipped} published={date} version="1.0" />
     </div>
     <h3>Project entries</h3>
