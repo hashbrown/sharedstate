@@ -5,8 +5,8 @@ section: posts
 featured: true
 status: building
 created: 2026-12-12
-updated: 2026-12-12
-version: '0.2'
+updated: 2026-12-13
+version: '0.3'
 cover:
   src: https://media.alloneof.me/writing/drowning-in-diffs/the-great-wave-v1.jpg?v=1
   alt: A towering blue wave curls over small boats, with Mount Fuji in the distance.
