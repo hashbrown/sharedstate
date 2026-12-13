@@ -1,0 +1,21 @@
+.agents/skills/deploy-site/SKILL.md
+  s_4084e11685e227::t_00b4e01d29ddfd 1-64
+.claude/skills/deploy-site
+  s_4084e11685e227::t_3e8c7a6218da4c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "05ca2c94b3e0c0092b44e52846985785a7ddb600",
+  "prompts": {},
+  "sessions": {
+    "s_4084e11685e227": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2749ce8-91de-4aa8-a487-f411737ad23a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
