@@ -1,0 +1,14 @@
+.agents/skills/deploy-site/SKILL.md
+  h_00eb66f3b967dd 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69a218078e1295da09f66ed25afdabf2818de4cb",
+  "prompts": {},
+  "humans": {
+    "h_00eb66f3b967dd": {
+      "author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
