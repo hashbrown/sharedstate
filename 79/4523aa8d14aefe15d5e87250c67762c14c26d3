@@ -1,0 +1,28 @@
+src/styles/site.css
+  s_f23d2024522b77::t_798dd891139119 261-273
+src/content/writing/drowning-in-diffs.md
+  s_f23d2024522b77::t_caa388955984f0 20,24,32,49,69,71,79,85,95,97,99,105,107,109,123,125,131,149,151,156-189,191-200
+  h_00eb66f3b967dd 103,111,190
+  h_00eb66f3b967dd 119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "794523aa8d14aefe15d5e87250c67762c14c26d3",
+  "prompts": {},
+  "humans": {
+    "h_00eb66f3b967dd": {
+      "author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_f23d2024522b77": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29564-7baa-71b1-96c1-5e7f6884c269",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
