@@ -258,6 +258,19 @@ footer a:hover { text-decoration:underline }
 .prose p + p { margin-top:1rem }
 .prose a, .parent-link { color:var(--accent) }
 .prose a:hover, .parent-link:hover { color:var(--accent-warm) }
+.prose sup:has(> [data-footnote-ref]) { line-height:0 }
+.prose [data-footnote-ref] { text-decoration:none; margin-inline-start:.1em }
+.prose [data-footnotes] {
+  margin-block-start:2.4rem;
+  padding-block-start:1rem;
+  border-block-start:1px solid var(--rule);
+  color:var(--muted);
+  font:.9rem/1.5 var(--sans);
+}
+.prose [data-footnotes] h2 { margin:0 0 .3rem; font:650 .82rem/1.4 var(--mono) }
+.prose [data-footnotes] ol { padding-inline-start:1.5rem }
+.prose [data-footnote-backref] { text-decoration:none }
+.prose [data-footnotes] li:target { background:var(--accent-tint) }
 .prose li + li { margin-top:.45rem }
 .prose ul { padding-inline-start:1.35rem }
 .prose blockquote {
