@@ -1,0 +1,39 @@
+.githooks/pre-push
+  s_f23d2024522b77::t_4941cfbe47dfa3 1-11
+package.json
+  s_f23d2024522b77::t_4941cfbe47dfa3 9-10
+  s_f23d2024522b77::t_d0ce5e7cd2d186 18
+  s_f23d2024522b77::t_180f951886144d 19
+scripts/check-writing-versions.mjs
+  s_f23d2024522b77::t_4941cfbe47dfa3 1-35,37-39,42-78
+  s_f23d2024522b77::t_180f951886144d 36,40-41
+docs/development.md
+  s_f23d2024522b77::t_4941cfbe47dfa3 10
+docs/writing.md
+  s_f23d2024522b77::t_4941cfbe47dfa3 36-37
+src/content/writing/drowning-in-diffs.md
+  s_f23d2024522b77::t_4941cfbe47dfa3 8-9
+package-lock.json
+  s_f23d2024522b77::t_73ba4cdb01f7ef 14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09eae0892dfca6d0b61aa4f6eacb7433f118ad62",
+  "prompts": {},
+  "humans": {
+    "h_00eb66f3b967dd": {
+      "author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_f23d2024522b77": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29564-7baa-71b1-96c1-5e7f6884c269",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Brad Armstrong <hashbrown1+git@gmail.com>"
+    }
+  }
+}
