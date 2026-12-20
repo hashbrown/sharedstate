@@ -32,6 +32,7 @@ const isSectionPage = currentSection && currentPath === currentSection.href.slic
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title ? `${title} · ${siteTitle}` : siteTitle}</title>
   </head>
   <body>
@@ -44,7 +45,10 @@ const isSectionPage = currentSection && currentPath === currentSection.href.slic
     <header class="site-header">
       <nav class="bar wrap" aria-label="Main navigation">
         <div class="nav-location">
-          <a class="brand" href="/" aria-label={`${siteTitle} home`} aria-current={currentPath === '' ? 'page' : undefined}>{siteTitle}</a>
+          <a class="brand" href="/" aria-label={`${siteTitle} home`} aria-current={currentPath === '' ? 'page' : undefined}>
+            <img src="/favicon.svg" alt="" width="44" height="44" />
+            {siteTitle}
+          </a>
           {showTitleInNav && title && (
             <span class="nav-page" aria-current="page" title={title}>{title}</span>
           )}
