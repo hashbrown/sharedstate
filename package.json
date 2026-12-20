@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:writing-versions": "node scripts/check-writing-versions.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.9",
@@ -14,6 +15,7 @@
     "astro": "7.4.13"
   },
   "devDependencies": {
-    "wrangler": "4.166.0"
+    "wrangler": "4.166.0",
+    "yaml": "2.9.1"
   }
 }

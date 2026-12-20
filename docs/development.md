@@ -7,6 +7,7 @@ Install [Vite+](https://viteplus.dev/guide/) for the `vp` command. Use the Node 
 | Task | Command |
 | --- | --- |
 | Install dependencies | `vp install` |
+| Enable repository Git hooks | `git config --local core.hooksPath .githooks` |
 | Start the Astro dev server | `vp run dev` |
 | Build the site | `vp run build` |
 | Preview the build locally | `vp run preview` |

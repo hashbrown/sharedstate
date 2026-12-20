@@ -33,7 +33,8 @@ cover:                     # optional; displayed in the post header and listings
 - Legacy entries without `status` use `shipped` when published and `authoring` when marked `draft: true`.
   Legacy `changes` can still supply the version and latest update date.
 - Series articles can include part numbers in their titles. An entry marked `intro: true` can omit its category.
-- Lists sort by the latest update, so a revised post moves back to the top. For typo fixes, don't add a change.
+- Lists sort by the latest update, so a revised post moves back to the top.
+- Increment an existing article's version before pushing changes to `main`. The repository's pre-push hook checks the committed versions against the current remote `main`, so multiple local commits can share one version bump. New and deleted articles are exempt. Enable the hooks using `git config --local core.hooksPath .githooks` and run `vp run check:writing-versions` to check `HEAD` against your local `origin/main` tracking ref.
 - Quote versions (`'1.10'`) so YAML doesn't turn them into numbers.
 - A misspelled section or series fails the build with a message naming the post.
 
