@@ -25,7 +25,7 @@ cf builds list --worker b58672134959444d89f210126b7e2382 --per-page 3
 
 Match `build_trigger_metadata.commit_hash`. `status` goes `queued` → `initializing` → `running` → `stopped`;
 when stopped, `build_outcome` is `success` or `failure`. A build takes ~1–2 minutes.
-Check again every ~30s, for up to ~8 minutes.
+Check again every ~10s, for up to ~10 minutes.
 
 ## 2. Read the build logs (version ID, preview URL, or errors)
 
