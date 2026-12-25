@@ -72,7 +72,12 @@ const isSectionPage = currentSection && currentPath === currentSection.href.slic
       <slot />
     </main>
     <footer class="wrap">
-      <a href="/about/">Brad Armstrong</a>
+      <div class="footer-contact">
+        <a href="/about/">Brad Armstrong</a>
+        <a class="github-link" href="https://github.com/hashbrown" aria-label="GitHub"></a>
+        <a class="linkedin-link" href="https://www.linkedin.com/in/therealbradarmstrong/" aria-label="LinkedIn"></a>
+        <a class="email-link" href="mailto:sharedstate@alloneof.me" aria-label="Email"></a>
+      </div>
       <span>© 2026</span>
     </footer>
   </body>

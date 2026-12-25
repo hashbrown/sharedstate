@@ -3,6 +3,7 @@ const projectRepositories = [
   'hashbrown/raindrop-rss',
   'hashbrown/sharedstate',
   'hashbrown/persist-mn',
+  'hashbrown/embedding-evaluator'
 ];
 export const activityDays = 10;
 const activityLimit = 50;

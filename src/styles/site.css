@@ -54,6 +54,20 @@ html { scroll-padding-top:77px }
   :root { view-transition-name:none }
   ::view-transition-group(*) { animation-duration:420ms; animation-timing-function:ease-in-out }
 }
+/* In Markdown or Astro: <a class="github-link" href="https://github.com/…">Name</a> */
+.github-link { --link-icon:url('/images/icons/github.svg') }
+.linkedin-link { --link-icon:url('/images/icons/linkedin.svg') }
+.email-link { --link-icon:url('/images/icons/email.svg') }
+:is(.github-link, .linkedin-link, .email-link)::before {
+  content:"";
+  display:inline-block;
+  inline-size:1.1em;
+  block-size:1.1em;
+  margin-inline-end:.4em;
+  vertical-align:-.18em;
+  background:currentColor;
+  mask:var(--link-icon) center / contain no-repeat;
+}
 .icon { width:1.12rem; height:1.12rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round }
 .hero { margin-top:clamp(1rem, 3vw, 2rem); display:grid; grid-template-columns:minmax(0, 1.26fr) minmax(0, 1fr); border:1px solid var(--rule); border-radius:12px; overflow:hidden; background:var(--surface) }
 .hero-text-only { grid-template-columns:minmax(0, 1fr) }
@@ -117,6 +131,10 @@ footer { color:var(--muted); font-size:.83rem; display:flex; justify-content:spa
 footer { border-top:1px solid var(--rule); margin-top:1.45rem }
 footer a { text-decoration:none }
 footer a:hover { text-decoration:underline }
+.footer-contact { display:flex; align-items:center; gap:.2rem }
+.footer-contact :is(.github-link, .linkedin-link, .email-link) { display:grid; place-items:center; inline-size:1.75rem; block-size:1.75rem; margin-block:-.25rem; font-size:1rem }
+.footer-contact :is(.github-link, .linkedin-link, .email-link)::before { margin:0 }
+.footer-contact > a:first-child { margin-inline-end:.3rem }
 
 .entry .entry-title { font-size:1.2rem; letter-spacing:var(--tracking-heading) }
 .entry .entry-title a { text-decoration:none }
