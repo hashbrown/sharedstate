@@ -1,0 +1,26 @@
+---
+import { loadSignalFeed, type SignalStream } from '../data/signal';
+import Entry from './Entry.astro';
+
+interface Props {
+  stream: SignalStream;
+}
+
+const { stream } = Astro.props;
+const feed = await loadSignalFeed(stream);
+Astro.response.headers.set('Cache-Control', feed ? 'public, max-age=300' : 'no-store');
+
+// Prefer the newest dated article, retaining feed order for ties and undated feeds.
+const latest = feed?.articles.reduce((newest, article) => {
+  if (!article.date) return newest;
+  return !newest.date || article.date > newest.date ? article : newest;
+}, feed.articles[0]);
+---
+
+<Entry title={stream.label} href={stream.href} thumbnailSrc={latest?.thumbnail ?? undefined}>
+  {latest && (
+    <p class="entry-summary latest-signal">
+      <a href={latest.url}>{latest.title}</a>
+    </p>
+  )}
+</Entry>

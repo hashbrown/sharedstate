@@ -1,20 +1,12 @@
 ---
-import { loadAtomFeed } from '../data/atom-feed';
-import { streams, type SignalStream } from '../data/signal';
+import { loadSignalFeed, streams, type SignalStream } from '../data/signal';
 
 interface Props {
   streamId: SignalStream['id'];
 }
 
 const stream = streams.find(({ id }) => id === Astro.props.streamId);
-let feed: Awaited<ReturnType<typeof loadAtomFeed>> | null = null;
-if (stream) {
-  try {
-    feed = await loadAtomFeed(stream.feed);
-  } catch (error) {
-    console.error('Signal feed unavailable', { stream: stream.id, error: String(error) });
-  }
-}
+const feed = stream ? await loadSignalFeed(stream) : null;
 Astro.response.headers.set('Cache-Control', feed ? 'public, max-age=300' : 'no-store');
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',

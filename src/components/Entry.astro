@@ -4,7 +4,6 @@ interface Props {
   href: string;
   label?: string;
   summary?: string;
-  thumbnail?: 'left' | 'right';
   thumbnailSrc?: string;
   project?: boolean;
   heading?: 'h2' | 'h3';
@@ -15,17 +14,17 @@ const {
   href,
   label,
   summary,
-  thumbnail,
   thumbnailSrc,
   project,
   heading: Heading = 'h3',
 } = Astro.props;
 ---
 
-<article class:list={['entry', { 'entry-with-thumbnail': thumbnailSrc || thumbnail }]}>
-  {thumbnailSrc
-    ? <img class="thumb" src={thumbnailSrc} alt="" width="88" height="66" loading="lazy" decoding="async" />
-    : thumbnail && <div class:list={['thumb', thumbnail]} aria-hidden="true"></div>}
+<article class="entry">
+  {thumbnailSrc && (
+    <img class="thumb" src={thumbnailSrc} alt="" width="88" height="66" loading="lazy" decoding="async"
+      referrerpolicy="no-referrer" onerror="this.hidden = true" />
+  )}
   <div>
     {label && (
       <p class:list={['meta', { 'entry-kind': project }]}>
@@ -35,5 +34,6 @@ const {
     )}
     <Heading class="entry-title"><a href={href}>{title}</a></Heading>
     {summary && <p class="entry-summary">{summary}</p>}
+    <slot />
   </div>
 </article>

@@ -91,13 +91,11 @@ html { scroll-padding-top:77px }
 .home-section-title .section-icon { flex:none; border-radius:.4rem; font-size:3rem }
 .section-description { color:var(--muted); font-size:.85rem; margin-top:.65rem }
 .entry { padding-block:.82rem; border-bottom:1px solid var(--rule) }
+.content .entry { position:relative }
+.content .entry-title a::after { content:""; position:absolute; inset:0 }
 .entry .meta { color:var(--muted); font:.75rem/1.4 var(--mono); margin-bottom:.18rem }
-.entry-with-thumbnail { display:grid; grid-template-columns:88px minmax(0,1fr); gap:.8rem; align-items:center }
-.thumb { width:88px; aspect-ratio:4/3; overflow:hidden; border-radius:5px; background-color:var(--accent-tint); position:relative }
-img.thumb { display:block; object-fit:cover }
-.thumb:is(.left,.right) { background-image:url('https://media.alloneof.me/site/signal-thumbnails-v1.jpg'); background-size:200% auto; background-repeat:no-repeat }
-.thumb.left { background-position:left center }
-.thumb.right { background-position:right center }
+.entry:has(> .thumb:not([hidden])) { display:grid; grid-template-columns:88px minmax(0,1fr); gap:.8rem; align-items:center }
+.thumb { display:block; width:88px; height:66px; border-radius:5px; object-fit:cover; background-color:var(--accent-tint) }
 .entry-kind { display:flex; align-items:center; gap:.42rem; color:var(--accent) }
 .entry-kind .icon { width:.92rem; height:.92rem }
 .quotation { margin-block:2.65rem 1.45rem; padding:clamp(1rem, 3vw, 1.9rem); background:var(--surface); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:clamp(.5rem, 2vw, 1.4rem); align-items:center }
@@ -140,6 +138,8 @@ footer a:hover { text-decoration:underline }
 .entry .entry-title a { text-decoration:none }
 .entry .entry-title a:hover { text-decoration:underline }
 .entry .entry-summary { color:var(--muted); font-size:.9rem; margin-top:.26rem }
+.latest-signal a { position:relative; color:var(--accent); overflow-wrap:anywhere }
+.latest-signal a:hover { color:var(--accent-warm) }
 
 .interior { max-width:920px; margin-block:clamp(2.1rem, 7vw, 4.8rem) 3rem }
 .interior-columns { display:grid; gap:2rem }

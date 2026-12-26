@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Entry from '../components/Entry.astro';
 import HeroChart from '../components/HeroChart.astro';
+import LatestSignal from '../components/LatestSignal.astro';
 import QuoteShuffle from '../components/QuoteShuffle.astro';
 import SectionIcon from '../components/SectionIcon.astro';
 import { streams } from '../data/signal';
@@ -65,12 +66,10 @@ const lab = projects
         <a href="/signals/">Browse streams</a>
       </div>
       <p class="section-description">Highly Curated Streams</p>
-      {streams.map(({ label, href, thumbnail }) => (
-        <Entry
-          title={label}
-          href={href}
-          thumbnail={thumbnail}
-        />
+      {streams.map((stream) => (
+        <LatestSignal stream={stream} server:defer>
+          <Entry slot="fallback" title={stream.label} href={stream.href} />
+        </LatestSignal>
       ))}
     </section>
     <section aria-labelledby="lab-title">
